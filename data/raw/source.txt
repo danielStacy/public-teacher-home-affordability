@@ -1,0 +1,9 @@
+https://www.land.vic.gov.au/valuations/resources-and-reports/property-sales-statistics
+
+ret: 2026-12-03
+
+Creative Commons Attribution 4.0 international licence
+
+Material obtained from this website is to be attributed as: © State of Victoria
+
+State of Victoria (Department of Transport and Planning) 2026, Victorian Property Sales Report: median house by suburb time series, 2015–2025 [dataset], Valuer-General Victoria, retrieved [date], https://www.land.vic.gov.au/valuations/resources-and-reports/property-sales-statistics. Licensed under CC BY 4.0.

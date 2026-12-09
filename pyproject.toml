@@ -1,0 +1,25 @@
+[project]
+name = "affordability"
+version = "0.1.0"
+description = "Data analysis investigating public teacher mortage repayment feasibility"
+readme = "README.md"
+authors = [
+    { name = "Daniel Stacy", email = "drs.stacy@outlook.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "xlrd>=2.0.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+]

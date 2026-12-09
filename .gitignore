@@ -1,0 +1,49 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- uv / virtual environment ---
+# uv.lock and .python-version are committed; the environment itself is rebuilt with `uv sync`.
+.venv/
+
+# --- Tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter ---
+# Outputs are stripped by nbstripout; checkpoints are local autosaves.
+.ipynb_checkpoints/
+
+# --- Secrets and local config ---
+# The repository is public: never commit credentials.
+.env
+.env.*
+!.env.example
+
+# --- Editors ---
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# --- Office lock and temp files ---
+# LibreOffice creates these while a spreadsheet is open.
+.~lock.*#
+~$*
+
+# --- Operating system ---
+.DS_Store
+Thumbs.db
+
+# --- Scratch ---
+scratch/
+*.tmp
+
+# --- Data reference docs ---
+data/raw/*.pdf
