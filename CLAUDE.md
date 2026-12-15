@@ -45,7 +45,7 @@ Ask before settling any of these, giving 2 or 3 options with a recommendation.
 
 ## Data sources
 
-Cite every source with its retrieval date. Record each in `docs/data-sources.md`: file name, source URL, retrieval date, licence, and a SHA-256 checksum.
+Cite every source with its retrieval date. Record each in `docs/data-sources.md`: file name, source URL, retrieval date and licence. Add each raw file's SHA-256 checksum to `data/SHA256SUMS` (the only place checksums are listed; `data/README.md` gives the commands).
 
 | Source | Used for | Link |
 | --- | --- | --- |
@@ -124,18 +124,24 @@ Check for leftover placeholders, wording that claims cause from correlation, and
 - Notebooks are `.ipynb` in VS Code. `nbstripout` strips outputs on commit, run through `pre-commit` (`.pre-commit-config.yaml`). Ask before adding any other tool. Reusable logic (the mortgage model, tax, joins) lives in small tested modules in `src/`, not in notebooks.
 - Daniel works in VS Code on Debian Linux, so prefer portable commands. Keep the project small and polished.
 
-### Proposed repository layout
+### Repository layout
 
-This is a proposal. Confirm with Daniel before creating it.
+The `data/` folders are decided (see `docs/decisions.md`, 2026-12-15). The rest is a proposal: confirm with Daniel before creating it.
 
 ```
 README.md              what it is, how to run it, where the data comes from
 CLAUDE.md
 pyproject.toml, uv.lock, .python-version, .pre-commit-config.yaml
 docs/decisions.md      architectural decisions, newest first
-docs/data-sources.md   file, URL, retrieval date, licence, checksum
-data/raw/              downloaded Victorian files, never edited
-data/processed/        Parquet
+docs/data-sources.md   file, URL, retrieval date, licence
+data/README.md         what each data folder holds; how to check the checksums
+data/SHA256SUMS        checksums for every raw file
+data/raw/              one folder per source, named <publisher>-<dataset>/
+                       files keep their original names and are never edited
+                       one exception: vic-schools-agreements/teacher-pay-rates.csv,
+                       extracted from the agreement PDFs (see that folder's README)
+                       reference PDFs and files over 5 MB are not committed
+data/processed/        Parquet written by src/ (not committed; rebuilt from raw/)
 data/tableau/          CSV exports for Tableau (only if Tableau is used)
 src/                   small tested modules
 notebooks/             exploration
