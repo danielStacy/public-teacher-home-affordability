@@ -25,7 +25,6 @@ Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/RE
 | `median-unit-march-quarter-2026.xls` | Median unit price by suburb, March quarter 2026 (preliminary) |
 | `median-land-march-quarter-2026.xls` | Median vacant land price by suburb, March quarter 2026 (preliminary) |
 | `yearly-summary-march-quarter-2026.xls` | Yearly summary to March quarter 2026 (preliminary) |
-| `source.txt` | Download notes: URL, retrieval date, licence |
 
 ### Reference documents (not committed)
 
