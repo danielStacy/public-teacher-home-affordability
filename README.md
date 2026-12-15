@@ -5,3 +5,7 @@ Temporary readme file for a data analysis project on home affordability for publ
 ## Dataset
 
 State of Victoria (Department of Transport and Planning) 2026, Victorian Property Sales Report: median house by suburb time series, 2015–2025 [dataset], Valuer-General Victoria, retrieved [date], https://www.land.vic.gov.au/valuations/resources-and-reports/property-sales-statistics. Licensed under CC BY 4.0.
+
+Australian Bureau of Statistics, 2021 Census General Community Profile DataPack: Suburbs and Localities, Victoria [dataset], retrieved 15 December 2026, https://www.abs.gov.au/census/find-census-data/datapacks. Licensed under CC BY 4.0. Based on ABS data; ABS data used with permission from the Australian Bureau of Statistics.
+
+All sources, licences and checksums are listed in [`docs/data-sources.md`](docs/data-sources.md). The layout of the data folder is described in [`data/README.md`](data/README.md).
