@@ -1,6 +1,6 @@
 # Data sources
 
-Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The SHA-256 checksums below let anyone confirm that. To check them, run `sha256sum data/raw/*/*` from the repository root.
+Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The one exception is `vic-schools-agreements/teacher-pay-rates.csv`, which was extracted from the agreements (see below). The SHA-256 checksums below let anyone confirm that. To check them, run `sha256sum data/raw/*/*` from the repository root.
 
 ## Valuer-General Victoria, Property Sales Statistics
 
@@ -93,16 +93,13 @@ Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have 
 
 The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first change is a "structural adjustment" from 24 December 2021 (clause 8(2)), so the October 2020 rates applied for practically all of 2021. The 2026 agreement took effect on 2026-10-23 ([industrial agreements](https://www2.education.vic.gov.au/pal/industrial-agreements/overview)), and its nominal expiry date is 10 August 2030. It also pays a one-off $2,000 on commencement (clause 8(2)), which is not part of salary.
 
-### Derived file (committed)
+### Extracted file (committed)
 
 | File | Contents | SHA-256 |
 | --- | --- | --- |
-| `data/manual/teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2017, 2022 and 2026 agreements, 273 rows | `c7b0ae6e50e4495bd89678f4fc8fea10590543424096e3d73223cbcb8261e043` |
+| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2017, 2022 and 2026 agreements, 273 rows. Extracted from Schedule 1, clause 1.2 of each PDF on 2026-12-15 | `c7b0ae6e50e4495bd89678f4fc8fea10590543424096e3d73223cbcb8261e043` |
 
-How it was made: the PDFs were converted to text with `pdftotext -layout` (poppler), and the Schedule 1, clause 1.2 tables were extracted with a short script. The script checked that pay rises with each step and never falls over time. It also checked that every 2017 and 2022 rise matches the percentages stated in clause 8 of each agreement, within $2 for rounding.
-
-- `effective_from` is the date in the table heading. Rates apply from the first pay period on or after that date.
-- Range 3 is listed twice in each agreement, for leading teachers and for learning specialists, with identical rates. It appears once here, as "leading teacher or learning specialist".
+This file was not downloaded, so its checksum can't be compared with a source. Instead, its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
 
 ## Sources found, not yet downloaded
 
