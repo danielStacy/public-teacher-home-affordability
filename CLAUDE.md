@@ -45,7 +45,7 @@ Ask before settling any of these, giving 2 or 3 options with a recommendation.
 
 ## Data sources
 
-Cite every source with its retrieval date. Record each in `docs/data-sources.md`: file name, source URL, retrieval date, licence, and a SHA-256 checksum.
+Cite every source with its retrieval date. Record each in `docs/data-sources.md`: file name, source URL, retrieval date and licence. Add each raw file's SHA-256 checksum to `data/SHA256SUMS` (the only place checksums are listed; `data/README.md` gives the commands).
 
 | Source | Used for | Link |
 | --- | --- | --- |
@@ -133,7 +133,8 @@ README.md              what it is, how to run it, where the data comes from
 CLAUDE.md
 pyproject.toml, uv.lock, .python-version, .pre-commit-config.yaml
 docs/decisions.md      architectural decisions, newest first
-docs/data-sources.md   file, URL, retrieval date, licence, checksum
+docs/data-sources.md   file, URL, retrieval date, licence
+data/SHA256SUMS        checksums for every raw file
 data/raw/              downloaded Victorian files, never edited
 data/processed/        Parquet
 data/tableau/          CSV exports for Tableau (only if Tableau is used)
