@@ -12,7 +12,7 @@ Architectural decisions, newest first. Each records the decision, why it was mad
 
 ## 2026-12-15: Large and unlicensed raw files are not committed
 
-**Decision:** Files over 5 MB (the ABS allocation files) and files without an open licence (the schools agreement PDFs) stay out of the repository. `docs/data-sources.md` gives each one's URL and SHA-256 checksum. Only the needed CSVs and metadata from the Census DataPack are committed, unchanged. Teacher pay rates are extracted into `data/raw/vic-schools-agreements/teacher-pay-rates.csv`, which cites the agreement and clause for each rate.
+**Decision:** Files over 5 MB (the ABS allocation files) and files without an open licence (the schools agreement PDFs) stay out of the repository. `docs/data-sources.md` gives each one's URL, and `data/SHA256SUMS` its checksum. Only the needed CSVs and metadata from the Census DataPack are committed, unchanged. Teacher pay rates are extracted into `data/raw/vic-schools-agreements/teacher-pay-rates.csv`, which cites the agreement and clause for each rate.
 
 **Why:** Large files bloat the repository's history permanently. The agreements show Crown copyright with no reuse terms stated, but the pay rates in them are facts.
 

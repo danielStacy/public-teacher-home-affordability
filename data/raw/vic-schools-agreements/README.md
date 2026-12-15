@@ -2,7 +2,7 @@
 
 | File | Committed | What it is |
 | --- | --- | --- |
-| `VGSA-2017.pdf`, `vgsa-2022.pdf`, `vgsa-2026.pdf` | No | The agreements as downloaded. No open licence is stated. URLs and checksums are in [`docs/data-sources.md`](../../../docs/data-sources.md) |
+| `VGSA-2017.pdf`, `vgsa-2022.pdf`, `vgsa-2026.pdf` | No | The agreements as downloaded. No open licence is stated. URLs are in [`docs/data-sources.md`](../../../docs/data-sources.md) and checksums in [`data/SHA256SUMS`](../../SHA256SUMS) |
 | `teacher-pay-rates.csv` | Yes | Teacher pay rates **extracted** from the three PDFs. This is the only file in `data/raw/` that was not downloaded as-is |
 
 ## How `teacher-pay-rates.csv` was extracted

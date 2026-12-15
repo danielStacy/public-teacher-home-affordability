@@ -1,6 +1,6 @@
 # Data
 
-Where each file came from, its licence and its checksum are in [`docs/data-sources.md`](../docs/data-sources.md).
+Where each file came from and its licence are in [`docs/data-sources.md`](../docs/data-sources.md). Checksums for every raw file are in [`SHA256SUMS`](SHA256SUMS).
 
 | Folder | Contents | Committed |
 | --- | --- | --- |
@@ -16,4 +16,18 @@ Where each file came from, its licence and its checksum are in [`docs/data-sourc
 | `abs-asgs-2021/` | ABS allocation files linking suburbs to Greater Melbourne (not committed) |
 | `vic-schools-agreements/` | Victorian Government Schools Agreements 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
 
-To get a file that isn't committed, download it from the URL in `docs/data-sources.md`, save it in its folder, and check it with `sha256sum`.
+To get a file that isn't committed, download it from the URL in `docs/data-sources.md` and save it in its folder.
+
+## Checking the files
+
+`SHA256SUMS` lists a SHA-256 checksum for every raw data file, committed or not. To confirm your copies match, run this from the repository root:
+
+```
+sha256sum -c --ignore-missing data/SHA256SUMS
+```
+
+`--ignore-missing` skips files you haven't downloaded. After adding or replacing a raw file, regenerate the list:
+
+```
+find data/raw -type f ! -name README.md -print0 | sort -z | xargs -0 sha256sum > data/SHA256SUMS
+```

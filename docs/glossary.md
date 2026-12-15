@@ -200,4 +200,4 @@ Terms used in this project's data, method, code and documents. Terms are grouped
 : A format for commit messages that starts with a type, such as `feat:`, `fix:` or `docs:`.
 
 **SHA-256 checksum**
-: A fingerprint of a file's exact contents. If one byte changes, the checksum changes. Used to show that raw files have not been edited.
+: A fingerprint of a file's exact contents. If one byte changes, the checksum changes. Used to show that raw files have not been edited. Listed in `data/SHA256SUMS`.

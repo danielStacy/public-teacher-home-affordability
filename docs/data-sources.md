@@ -1,6 +1,6 @@
 # Data sources
 
-Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The one exception is `vic-schools-agreements/teacher-pay-rates.csv`, which was extracted from the agreements (see below). The SHA-256 checksums below let anyone confirm that. To check them, run `sha256sum data/raw/*/*` from the repository root.
+Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The one exception is `vic-schools-agreements/teacher-pay-rates.csv`, which was extracted from the agreements (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
 
 ## Valuer-General Victoria, Property Sales Statistics
 
@@ -15,31 +15,29 @@ Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/RE
 
 ### Data files (committed)
 
-| File | Contents | SHA-256 |
-| --- | --- | --- |
-| `houses-by-suburb-2015-2025.xlsx` | Median house price by suburb, 2015–2025 | `b6220620f5ac4a586625d0d2adfbab4e82925531b34abfbefb67f926986e6249` |
-| `units-by-suburb-2015-2025.xlsx` | Median unit price by suburb, 2015–2025 | `94bfff96f5845d3a811d0ac03fe638dae4c170a347d4b365b3652cc287b576ee` |
-| `land-by-suburb-2015-2025.xlsx` | Median vacant land price by suburb, 2015–2025 | `0dccc5e1543812d239971ccc4d270a2e9d4ab9f1ae0ca0316e16055987273136` |
-| `year-summary-2025.xlsx` | Yearly summary, 2025 | `630b2e44cff589b076454d8d2068caf73fe5eda35b5076209c5f5551df92bb08` |
-| `median-house-march-quarter-2026.xls` | Median house price by suburb, March quarter 2026 (preliminary) | `d7a1b9eb944dd1f484e9194792bba217a6467cb5e1113eeb7d90d4390d433d10` |
-| `median-unit-march-quarter-2026.xls` | Median unit price by suburb, March quarter 2026 (preliminary) | `447918f1f830a18a8278aea4d65a002fedfc7f15397715c2808d2dc877855b72` |
-| `median-land-march-quarter-2026.xls` | Median vacant land price by suburb, March quarter 2026 (preliminary) | `73808de65ea4d173cb6ffde6013f323dfd925e5b8d2b00ff0172984952b85098` |
-| `yearly-summary-march-quarter-2026.xls` | Yearly summary to March quarter 2026 (preliminary) | `1cd022408430e02e8fdd2c3e82c52d91b0f52aa7fc0bce591c3fb4042a30eb56` |
-| `source.txt` | Download notes: URL, retrieval date, licence | `14dc0a5d00fc282db225fe80afaffc3478bcc149aae9df6f3d38a64068b46655` |
+| File | Contents |
+| --- | --- |
+| `houses-by-suburb-2015-2025.xlsx` | Median house price by suburb, 2015–2025 |
+| `units-by-suburb-2015-2025.xlsx` | Median unit price by suburb, 2015–2025 |
+| `land-by-suburb-2015-2025.xlsx` | Median vacant land price by suburb, 2015–2025 |
+| `year-summary-2025.xlsx` | Yearly summary, 2025 |
+| `median-house-march-quarter-2026.xls` | Median house price by suburb, March quarter 2026 (preliminary) |
+| `median-unit-march-quarter-2026.xls` | Median unit price by suburb, March quarter 2026 (preliminary) |
+| `median-land-march-quarter-2026.xls` | Median vacant land price by suburb, March quarter 2026 (preliminary) |
+| `yearly-summary-march-quarter-2026.xls` | Yearly summary to March quarter 2026 (preliminary) |
+| `source.txt` | Download notes: URL, retrieval date, licence |
 
 ### Reference documents (not committed)
 
 These PDFs are guides rather than data, so they are kept out of the repository. Download them from the source page above into the same folder.
 
-| File | SHA-256 |
-| --- | --- |
-| `a-guide-to-property-values-2025.pdf` | `fa4b7d9ea4f2dc77946232e72bf4c2674c61f67fbf4413c7121bc4be94670070` |
-| `vpsr-mar-quarter-2026-data-released-sept-2026.pdf` | `0888e3987140595a8cc86adb91ea278cd47606733ef6d998530f02544780e26e` |
+- `a-guide-to-property-values-2025.pdf`
+- `vpsr-mar-quarter-2026-data-released-sept-2026.pdf`
 
 ## ABS Census 2021, General Community Profile
 
 - **Publisher:** Australian Bureau of Statistics
-- **Source:** [2021 General Community Profile DataPack, Suburbs and Localities, Victoria](https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SAL_for_VIC_short-header.zip) (zip, 23 MB, SHA-256 `050855f7ab05f592b571e1a781bcb5a55d2c10c6d93a8a6b0ed63e65c6ab50cf`)
+- **Source:** [2021 General Community Profile DataPack, Suburbs and Localities, Victoria](https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SAL_for_VIC_short-header.zip) (zip, 23 MB)
 - **Licence:** CC BY 4.0, as stated in the DataPack's licensing readme on 2026-12-15
 - **Retrieved:** 2026-12-15
 - **Folder:** `data/raw/abs-census-2021/`
@@ -48,12 +46,12 @@ These PDFs are guides rather than data, so they are kept out of the repository. 
 
 The zip is not committed. Only the files below were extracted from it, unchanged.
 
-| File | Contents | SHA-256 |
-| --- | --- | --- |
-| `2021Census_G02_VIC_SAL.csv` | Table G02, selected medians and averages by suburb | `06da47fe1e98df7d112544b0ce40dce75d53eb5158510799be3e1b0e811579b2` |
-| `2021Census_geog_desc_1st_2nd_3rd_release.xlsx` | Geography codes and names, including suburb names | `4c4bd9e44c046376376ff7d1d6289403b4d3191399e9188df03fd35e52db069b` |
-| `Metadata_2021_GCP_DataPack_R1_R2.xlsx` | Table and column definitions | `eb64a3ceb4537b673edf67226e7f199364564fd486a1bd12c538f1a2274b9727` |
-| `CreativeCommons_Licensing_readme.txt` | ABS licence and attribution terms | `93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064` |
+| File | Contents |
+| --- | --- |
+| `2021Census_G02_VIC_SAL.csv` | Table G02, selected medians and averages by suburb |
+| `2021Census_geog_desc_1st_2nd_3rd_release.xlsx` | Geography codes and names, including suburb names |
+| `Metadata_2021_GCP_DataPack_R1_R2.xlsx` | Table and column definitions |
+| `CreativeCommons_Licensing_readme.txt` | ABS licence and attribution terms |
 
 In G02, a value of 0 means no data (for example, suburbs with too few people), not $0.
 
@@ -67,12 +65,12 @@ In G02, a value of 0 means no data (for example, suburbs with too few people), n
 
 ### Data files (not committed, too large)
 
-Download them from the source page into the folder above, then check them against these checksums.
+Download them from the source page into the folder above.
 
-| File | Contents | SHA-256 |
-| --- | --- | --- |
-| `SAL_2021_AUST.xlsx` | Mesh Block to suburb (SAL), 20 MB | `e6be7af2fc4670375d49dfd9d83c98d48eea5049d038327d8eea94b598c7c9a3` |
-| `MB_2021_AUST.xlsx` | Mesh Block to SA1–SA4 and Greater Capital City, 35 MB | `cbfe8b98ed17c3be994f5635bd5fd4cc721b6f798d14f583c41a32c6b6973884` |
+| File | Contents |
+| --- | --- |
+| `SAL_2021_AUST.xlsx` | Mesh Block to suburb (SAL), 20 MB |
+| `MB_2021_AUST.xlsx` | Mesh Block to SA1–SA4 and Greater Capital City, 35 MB |
 
 Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have one (`SAL20001`).
 
@@ -85,25 +83,25 @@ Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have 
 
 ### Data files (not committed)
 
-| File | Agreement | Source | SHA-256 |
-| --- | --- | --- | --- |
-| `VGSA-2017.pdf` | 2017 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 1 April 2017 to 1 October 2020 | The department's copy, archived by the [Internet Archive on 2020-11-12](https://web.archive.org/web/20201112014845/https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf). The [original URL](https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf) no longer works | `1a86c96dee7e182fc1acfd6a416f7117653813027258256cf513dcfc17771155` |
-| `vgsa-2022.pdf` | 2022 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 24 December 2021 to 1 July 2025 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2022-pdf-1661) | `3f33f05de69914bfb74660dc33c4d55267cc9382b23bb495bfba91b619e16c60` |
-| `vgsa-2026.pdf` | 2026 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 10 August 2026 to 1 November 2029 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2026-pdf-3646) | `744419df20cdbdfc3b6fff94fc4484bf5667de5a9e929d0f00938d29a9120b5d` |
+| File | Agreement | Source |
+| --- | --- | --- |
+| `VGSA-2017.pdf` | 2017 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 1 April 2017 to 1 October 2020 | The department's copy, archived by the [Internet Archive on 2020-11-12](https://web.archive.org/web/20201112014845/https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf). The [original URL](https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf) no longer works |
+| `vgsa-2022.pdf` | 2022 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 24 December 2021 to 1 July 2025 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2022-pdf-1661) |
+| `vgsa-2026.pdf` | 2026 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 10 August 2026 to 1 November 2029 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2026-pdf-3646) |
 
 The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first change is a "structural adjustment" from 24 December 2021 (clause 8(2)), so the October 2020 rates applied for practically all of 2021. The 2026 agreement took effect on 2026-10-23 ([industrial agreements](https://www2.education.vic.gov.au/pal/industrial-agreements/overview)), and its nominal expiry date is 10 August 2030. It also pays a one-off $2,000 on commencement (clause 8(2)), which is not part of salary.
 
 ### Extracted file (committed)
 
-| File | Contents | SHA-256 |
-| --- | --- | --- |
-| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2017, 2022 and 2026 agreements, 273 rows. Extracted from Schedule 1, clause 1.2 of each PDF on 2026-12-15 | `c7b0ae6e50e4495bd89678f4fc8fea10590543424096e3d73223cbcb8261e043` |
+| File | Contents |
+| --- | --- |
+| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2017, 2022 and 2026 agreements, 273 rows. Extracted from Schedule 1, clause 1.2 of each PDF on 2026-12-15 |
 
-This file was not downloaded, so its checksum can't be compared with a source. Instead, its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
+This file was not downloaded, so its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
 
 ## Sources found, not yet downloaded
 
-Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date, licence and checksum.
+Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date and licence, and add it to `data/SHA256SUMS`.
 
 ### Teacher pay
 

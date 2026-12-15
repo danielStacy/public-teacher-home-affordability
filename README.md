@@ -8,4 +8,4 @@ State of Victoria (Department of Transport and Planning) 2026, Victorian Propert
 
 Australian Bureau of Statistics, 2021 Census General Community Profile DataPack: Suburbs and Localities, Victoria [dataset], retrieved 15 December 2026, https://www.abs.gov.au/census/find-census-data/datapacks. Licensed under CC BY 4.0. Based on ABS data; ABS data used with permission from the Australian Bureau of Statistics.
 
-All sources, licences and checksums are listed in [`docs/data-sources.md`](docs/data-sources.md). The layout of the data folder is described in [`data/README.md`](data/README.md).
+All sources and licences are listed in [`docs/data-sources.md`](docs/data-sources.md), and checksums in [`data/SHA256SUMS`](data/SHA256SUMS). The layout of the data folder is described in [`data/README.md`](data/README.md).
