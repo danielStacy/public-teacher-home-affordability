@@ -45,5 +45,10 @@ Thumbs.db
 scratch/
 *.tmp
 
-# --- Data reference docs ---
-data/raw/*.pdf
+# --- Data ---
+# Reference PDFs and large downloads are not committed.
+# docs/data-sources.md gives their URLs and checksums.
+data/raw/**/*.pdf
+data/raw/abs-asgs-2021/
+# Rebuilt from raw data by code in src/.
+data/processed/
