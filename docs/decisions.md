@@ -2,6 +2,38 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-16: Localities sharing a Census suburb stay separate
+
+**Decision:** When several sales localities match one Census suburb (MOUNT MARTHA, BALCOMBE and OSBORNE all match Mount Martha), each locality stays its own row with its own prices and takes the household income of the Census suburb that contains it.
+
+**Why:** Medians from separate series cannot be combined into a true median, and averaging them would need sale counts and an approximation. Keeping only the main series would discard sales from areas that can price quite differently (Osborne's house median was about $1.2 million against Mount Martha's $1.5 million). The data stays as published, with no imputation.
+
+**Trade-offs:** The income describes the whole Census suburb, not the sub-locality. The 19 affected Melbourne suburbs count more than once in citywide summaries. Both are stated as limitations in `docs/suburb-matching.md`.
+
+## 2026-12-15: Matching sales localities to Census suburbs
+
+**Decision:** Match by council in brackets, then by unique name, plus a hand-checked `MANUAL_MATCHES` mapping in `src/affordability/geography.py`. Localities that still don't match are left out of the matching analysis and listed in `docs/suburb-matching.md`.
+
+**Why:** 770 of 803 localities match by rule. Most of the rest are areas the Valuer-General reports separately but the ABS does not treat as suburbs (Kew North, Westgarth). Guessing their Census suburb from the name would be wrong for some. Keeping the manual matches in code means a test catches a mistyped code.
+
+**Trade-offs:** Until they are matched by hand, the 33 unmatched localities (about 4%) are missing from the analysis. A sub-area matched to its parent suburb gives that suburb two price series to reconcile.
+
+## 2026-12-15: Greater Melbourne is the ABS boundary, by majority of area
+
+**Decision:** "Melbourne" means the ABS Greater Capital City Statistical Area for Greater Melbourne. A Census suburb straddling the boundary counts as Melbourne if more than half its area is inside.
+
+**Why:** It is the standard definition and lines up with the Census. Only 7 Victorian suburbs straddle the boundary, and only 2 of them have sales data (Lang Lang is in, Longwarry is out).
+
+**Trade-offs:** The ABS boundary is wider than the Valuer-General's 31 metropolitan councils, so it includes some peri-urban suburbs. Area is a rough rule for the 7 boundary suburbs, but they barely affect the results.
+
+## 2026-12-15: Cleaning tidies and flags; the analysis filters
+
+**Decision:** The cleaned tables in `data/processed/` keep every row and add flags (`low_sales`, `carried_forward`, `preliminary`; missing Census values as nulls). Choices such as leaving out medians from fewer than 10 sales, or suburbs with few households, are named parameters in the analysis.
+
+**Why:** CLAUDE.md asks for every assumption to be a named parameter with its sensitivity shown. Filtering during cleaning would hide those choices and make sensitivity checks harder.
+
+**Trade-offs:** The analysis code has to apply the filters every time, so the defaults need to be clear and shared.
+
 ## 2026-12-15: One folder per source in `data/raw/`
 
 **Decision:** Raw files go in `data/raw/<publisher>-<dataset>/` under their original names. The one exception is the teacher pay rates table extracted from the schools agreements, which sits beside its source PDFs with a README describing the extraction. Code writes Parquet to `data/processed/`, which is not committed. There is no `interim/` folder. The layout is described in `data/README.md`.
