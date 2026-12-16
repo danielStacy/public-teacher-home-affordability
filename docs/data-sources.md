@@ -48,6 +48,7 @@ The zip is not committed. Only the files below were extracted from it, unchanged
 | File | Contents |
 | --- | --- |
 | `2021Census_G02_VIC_SAL.csv` | Table G02, selected medians and averages by suburb |
+| `2021Census_G33_VIC_SAL.csv` | Table G33, households by weekly household income range and household type (family, non-family) by suburb. Extracted from the same zip on 2026-12-15 |
 | `2021Census_geog_desc_1st_2nd_3rd_release.xlsx` | Geography codes and names, including suburb names |
 | `Metadata_2021_GCP_DataPack_R1_R2.xlsx` | Table and column definitions |
 | `CreativeCommons_Licensing_readme.txt` | ABS licence and attribution terms |
