@@ -5,18 +5,29 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 | Folder | Contents | Committed |
 | --- | --- | --- |
 | `raw/<publisher>-<dataset>/` | Files exactly as downloaded, with their original names. Never edited. One exception: `teacher-pay-rates.csv`, extracted from the schools agreements (see that folder's README) | Yes, except reference PDFs and files over 5 MB |
-| `processed/` | Parquet files written by the code in `src/` | No. Rebuilt from `raw/` |
+| `processed/` | Parquet files written by the code in `src/` (see below) | No. Rebuilt from `raw/` |
 
 ## Raw data folders
 
 | Folder | Source |
 | --- | --- |
 | `vgv-property-sales/` | Valuer-General Victoria, suburb median sale prices |
-| `abs-census-2021/` | ABS Census 2021, suburb medians (table G02) and metadata |
+| `abs-census-2021/` | ABS Census 2021, suburb medians (table G02), household income by household type (G33) and metadata |
 | `abs-asgs-2021/` | ABS allocation files linking suburbs to Greater Melbourne (not committed) |
 | `vic-schools-agreements/` | Victorian Government Schools Agreements 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
 
 To get a file that isn't committed, download it from the URL in `docs/data-sources.md` and save it in its folder.
+
+## Processed tables
+
+Build them from the repository root with `uv run python -m affordability.build` (about a minute). Every row is kept, with flags; the analysis decides what to filter.
+
+| File | One row per | Contents |
+| --- | --- | --- |
+| `sales.parquet` | locality, property type (house or unit) and year, 2015–2026 | Median price and flags: `low_sales` (fewer than 10 sales), `carried_forward` (no sales; an earlier median repeated), `preliminary` (2026) |
+| `suburbs.parquet` | Valuer-General locality | Matching Census suburb code and name, how it was matched (or why not), and whether it is in Greater Melbourne. See `docs/suburb-matching.md` |
+| `census_suburbs.parquet` | Victorian Census suburb | G02 medians (0 recorded as missing), household counts, share of area in Greater Melbourne |
+| `census_household_income.parquet` | Census suburb, household type and weekly income range | Number of households (G33) |
 
 ## Checking the files
 
