@@ -2,6 +2,22 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-17: Which teachers and households are modelled
+
+**Decision:** Three reference teachers on the classroom teacher scale: graduate (step 1-1), mid-career (2-1) and top of scale (2-6). Each is modelled as a single income and as a couple of two teachers on the same step. All four combinations of household (single, couple) and property type (house, unit) are calculated. The write-up leads with single and unit, and couple and house. Single and house is shown as a contrast.
+
+**Why:** Fixed career points build in salary growth along the pay scale and give a simple chart. Calculating every combination costs nothing extra, because the matched suburbs depend only on income. Calculating them all avoids assuming the finding (for example, that a single teacher cannot afford a house).
+
+**Trade-offs:** Three steps leave out the leading teacher and learning specialist scales. A couple of two teachers is a simplification: many teachers' partners work in other jobs.
+
+## 2026-12-17: Income band of ±10% of gross pay, with at least 20 suburbs
+
+**Decision:** A reference teacher's band is ±10% of their gross weekly pay on Census night (`BAND_WIDTH = 0.10`), tested at 5% and 15%. Suburbs are matched on gross income. The deposit and repayment model uses after-tax income, including HECS where relevant. A group's suburb-matched results are reported only if its band holds at least 20 Greater Melbourne suburbs (`MIN_SUBURBS = 20`). Otherwise the group gets the borrowing capacity comparison only.
+
+**Why:** The Census reports gross household income, so matching must use gross pay to compare like with like. A narrow band per career point gives tighter, more comparable suburb sets than one band across the whole scale ($1,381–$2,071 a week, about half of Melbourne's suburbs). Few suburbs have a median household income above about $3,000 a week, so the mid-career and top-of-scale couples match only 9 and 1 suburbs at ±10%, too few for a typical price. A fixed minimum makes the cut-off a rule, not a judgement.
+
+**Trade-offs:** At ±10% only the graduate couple has suburb-matched results. At ±15% the mid-career couple reaches 20 and returns, so couple results depend on the band width, and the sensitivity check must say so. That two teachers out-earn the median household in almost every suburb is itself reported as a finding.
+
 ## 2026-12-16: Localities sharing a Census suburb stay separate
 
 **Decision:** When several sales localities match one Census suburb (MOUNT MARTHA, BALCOMBE and OSBORNE all match Mount Martha), each locality stays its own row with its own prices and takes the household income of the Census suburb that contains it.

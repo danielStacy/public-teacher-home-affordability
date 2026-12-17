@@ -20,7 +20,7 @@ This file is the brief for Claude Code. Read it at the start of every session. F
 ### Decisions already made
 
 - **Core method (suburb matching):** pair suburbs whose Census household income falls in a teacher-pay band with recent sale prices in those suburbs. The aim is what people at that income actually buy, not the city median.
-- **Income group:** a band around the teacher pay scale, not a tax bracket (brackets are too wide). The band width is still to be decided.
+- **Income group:** a band around the teacher pay scale, not a tax bracket (brackets are too wide). ±10% of gross weekly pay for three reference teachers (steps 1-1, 2-1, 2-6), single and couple (two teachers); a group needs at least 20 suburbs. See `docs/decisions.md` (2026-12-17).
 - **Borrowing capacity** (the most a lender would allow) is a secondary comparison. The gap between capacity and what people actually buy is itself a finding.
 - **Time mismatch:** the latest Census income data is 2021, but sales run to 2026. Show both: a clean 2021 snapshot (Census 2021 with 2020–2021 sales) as the validated base, and a clearly labelled roll-forward that adjusts 2021 incomes with the ABS Wage Price Index.
 - **Income:** use after-tax income (including HECS where relevant). Show a single income and a couple's income side by side.
@@ -36,7 +36,6 @@ This file is the brief for Claude Code. Read it at the start of every session. F
 
 Ask before settling any of these, giving 2 or 3 options with a recommendation.
 
-- Income band width around the pay scale.
 - Other development tools (for example `ruff`, `pytest`). Each is a dependency, so ask first. `pre-commit` and `nbstripout` are already approved.
 - Final visualisation tool: Tableau (optional), Python (matplotlib or Altair), or another. Whichever is chosen must meet the site's chart rules (see "Charts"). Test with one chart before building the rest.
 - How static chart images should look in dark mode (undecided on the site too).

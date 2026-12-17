@@ -105,7 +105,7 @@ Terms used in this project's data, method, code and documents. Terms are grouped
 : The Australian Government loan for university fees. It is repaid through the tax system once income passes a threshold.
 
 **Income band**
-: In this project, a range of household incomes around teacher pay, used to choose comparable suburbs. Its width is not yet decided.
+: In this project, ±10% of a reference teacher's gross weekly pay, used to choose suburbs whose median household income is comparable. See `docs/decisions.md` (2026-12-17).
 
 **Nominal**
 : Dollars as recorded at the time, with no adjustment for inflation.
