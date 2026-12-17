@@ -1,6 +1,6 @@
 # Public School Teacher Home Affordability
 
-Temporary readme file for a data analysis project on home affordability for public school teachers in Melbourne.
+Temporary readme file for a data analysis project on home affordability for public school teachers in Melbourne, Australia.
 
 ## Running the analysis
 
