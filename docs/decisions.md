@@ -2,6 +2,14 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-21: HELP debt is built from course fees and tracked under each year's rules
+
+**Decision:** A teacher's HELP debt is the maximum student contribution for four years of full-time education study (a Bachelor of Education), indexed each 1 June. The balance is then tracked year by year in `src/affordability/help_debt.py`: repayments under the rules of each income year (the whole-income method to 2024–25, marginal from 2025–26), the 20% cut on 1 June 2025 before indexation, and no repayment once the balance reaches zero. Each reference teacher is simulated from their graduation year. Future years will carry the latest rules forward.
+
+**Why:** No public data gives HELP debts by occupation, but course fees are published each year, so a teacher's debt can be built from what their degree cost. This also captures the 2021 Job-ready Graduates change, which cut education fees by about 40%. Using the rules of each year keeps the 2021 snapshot accurate.
+
+**Trade-offs:** The debt assumes full-time study at the maximum fee, with no voluntary repayments, no other HELP debt and no income above the threshold while studying. A three-year degree followed by a two-year Master of Teaching costs more and is left for a sensitivity check. The 2017 and 2018 fees come from university copies of the official amounts. Repayments are credited after the following 1 June indexation, as the ATO does, but in yearly steps. Simulating experienced teachers from graduation needs fees, HELP thresholds and teacher pay from before 2017–2020, which are not yet sourced.
+
 ## 2026-12-21: Tax rates are extracted to CSV, like the teacher pay rates
 
 **Decision:** ATO income tax, HELP repayment, tax offset and Medicare levy rates for 2020–21 to 2026–27 are extracted from ATO web pages into CSVs in `data/raw/ato-tax-rates/`. A README there gives the source pages, the extraction steps, the checks and the columns. The CSVs are checksummed like the other raw files, and the tax module will read them.
