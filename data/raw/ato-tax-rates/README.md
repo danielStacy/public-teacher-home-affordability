@@ -33,7 +33,7 @@ The resident tax rates table for 2020–21 has no Medicare levy note. The levy h
 
 ## Columns
 
-All amounts are whole Australian dollars, nominal. `income_year` is the financial year, for example `2021–22` (1 July 2021 to 30 June 2022). Each row applies from `income_from_aud` up to the next row's `income_from_aud`.
+All amounts are whole Australian dollars, nominal. `income_year` is the financial year, written with a hyphen so it is easy to type as a key: `2021-22` means 1 July 2021 to 30 June 2022. The `source` column keeps the en dash, quoting the page. Each row applies from `income_from_aud` up to the next row's `income_from_aud`.
 
 **`income-tax-rates.csv`:** tax = `base_aud` + `rate` × (taxable income − `over_aud`).
 
