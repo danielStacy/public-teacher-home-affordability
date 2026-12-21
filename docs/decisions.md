@@ -2,6 +2,14 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-21: Older HELP thresholds and fees come from the Parliamentary Library chronology
+
+**Decision:** HELP repayment thresholds for 2010–11 to 2019–20 and education fees for 2010–2018 are extracted from the Parliamentary Library's HELP chronology (2021) into `data/raw/aph-higher-education-chronology/help-repayment-rates.csv` and `student-contribution-amounts.csv`. The ATO file stays the source from 2020–21. `tax.load_rates` takes the older file as an optional second source and refuses any year that appears in both. The paper's 2017 and 2018 fees replace the university copies.
+
+**Why:** The ATO and the department no longer publish these years on their current pages, and the archived pages could not be reached. The paper compiles them from those official sources in one place, with page numbers to cite. Its 2019–2020 fees and 2020–21 thresholds match the official figures, apart from one typo, which supports trusting the older years. Keeping the two threshold files separate keeps each one traceable to a single source.
+
+**Trade-offs:** The paper is a secondary source with a no-derivatives licence, so the PDF is not committed and only the facts are extracted. Its one typo (in 2020–21) shows that transcription errors are possible in the years without an official check. HELP indexation before 2013 and the pre-2010 education rate are still missing, so the debt of a teacher who began study before 2010 cannot yet be built.
+
 ## 2026-12-21: HELP debt is built from course fees and tracked under each year's rules
 
 **Decision:** A teacher's HELP debt is the maximum student contribution for four years of full-time education study (a Bachelor of Education), indexed each 1 June. The balance is then tracked year by year in `src/affordability/help_debt.py`: repayments under the rules of each income year (the whole-income method to 2024–25, marginal from 2025–26), the 20% cut on 1 June 2025 before indexation, and no repayment once the balance reaches zero. Each reference teacher is simulated from their graduation year. Future years will carry the latest rules forward.

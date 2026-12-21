@@ -1,6 +1,6 @@
 # Data sources
 
-Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, the files in `ato-tax-rates/`, extracted from ATO web pages, and `education-student-contributions/student-contribution-amounts.csv`, extracted from department documents (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
+Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, the files in `ato-tax-rates/`, extracted from ATO web pages, `education-student-contributions/student-contribution-amounts.csv`, and `aph-higher-education-chronology/help-repayment-rates.csv`, extracted from published documents (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
 
 ## Valuer-General Victoria, Property Sales Statistics
 
@@ -76,26 +76,27 @@ Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have 
 
 ## Victorian Government Schools Agreements
 
-- **Publisher:** Department of Education, Victoria
+- **Publisher:** Department of Education, Victoria (the 2013 agreement: Fair Work Commission's published copy)
 - **Licence:** © State of Victoria. No open licence is stated, so the PDFs are not committed. The pay rates are copied into a small CSV that cites the agreement and clause for each rate (see below).
-- **Retrieved:** 2026-12-15
+- **Retrieved:** 2026-12-15 (2013 agreement: 2026-12-21)
 - **Folder:** `data/raw/vic-schools-agreements/`
 
 ### Data files (not committed)
 
 | File | Agreement | Source |
 | --- | --- | --- |
+| `vgsa-2013.pdf` | 2013 agreement (AE402151), with the approval decision [2013] FWCA 4336 as page 1. Teacher pay rates are in Schedule 1, clause 1.2, from 10 July 2013 to 1 August 2015. A scanned document (35 MB) | [Fair Work Commission](https://www.fwc.gov.au/document-view/agreements/victorian-government-schools-agreement-2013) |
 | `VGSA-2017.pdf` | 2017 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 1 April 2017 to 1 October 2020 | The department's copy, archived by the [Internet Archive on 2020-11-12](https://web.archive.org/web/20201112014845/https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf). The [original URL](https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf) no longer works |
 | `vgsa-2022.pdf` | 2022 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 24 December 2021 to 1 July 2025 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2022-pdf-1661) |
 | `vgsa-2026.pdf` | 2026 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 10 August 2026 to 1 November 2029 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2026-pdf-3646) |
 
-The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first change is a "structural adjustment" from 24 December 2021 (clause 8(2)), so the October 2020 rates applied for practically all of 2021. The 2026 agreement took effect on 2026-10-23 ([industrial agreements](https://www2.education.vic.gov.au/pal/industrial-agreements/overview)), and its nominal expiry date is 10 August 2030. It also pays a one-off $2,000 on commencement (clause 8(2)), which is not part of salary.
+The 2013 agreement has no rises after 1 August 2015, and its rates applied until 1 April 2017 (the 2017 agreement's first rise, 3.25%, reproduces its opening rates from them). The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first change is a "structural adjustment" from 24 December 2021 (clause 8(2)), so the October 2020 rates applied for practically all of 2021. The 2026 agreement took effect on 2026-10-23 ([industrial agreements](https://www2.education.vic.gov.au/pal/industrial-agreements/overview)), and its nominal expiry date is 10 August 2030. It also pays a one-off $2,000 on commencement (clause 8(2)), which is not part of salary.
 
 ### Extracted file (committed)
 
 | File | Contents |
 | --- | --- |
-| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2017, 2022 and 2026 agreements, 273 rows. Extracted from Schedule 1, clause 1.2 of each PDF on 2026-12-15 |
+| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2013, 2017, 2022 and 2026 agreements, 347 rows. Extracted from Schedule 1, clause 1.2 of each PDF (2026-12-15; the 2013 agreement on 2026-12-21) |
 
 This file was not downloaded, so its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
 
@@ -121,9 +122,9 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 
 ## Student contribution amounts for education
 
-- **Publisher:** Department of Education (2019–2027); university copies for 2017 and 2018
-- **Source:** [Funding clusters and indexed rates](https://www.education.gov.au/higher-education-loan-program/approved-hep-information/funding-clusters-and-indexed-rates); the folder's [README](../data/raw/education-student-contributions/README.md) lists every document
-- **Licence:** CC BY 4.0 (Department of Education content); the 2017 and 2018 figures are cited facts from university pages
+- **Publisher:** Department of Education (2019–2027); Parliamentary Library compilation (2010–2018)
+- **Source:** [Funding clusters and indexed rates](https://www.education.gov.au/higher-education-loan-program/approved-hep-information/funding-clusters-and-indexed-rates) and the Parliamentary Library chronology (below); the folder's [README](../data/raw/education-student-contributions/README.md) lists every document
+- **Licence:** CC BY 4.0 (Department of Education); the 2010–2018 figures are facts cited to a CC BY-NC-ND paper
 - **Retrieved:** 2026-12-21
 - **Folder:** `data/raw/education-student-contributions/`
 
@@ -131,7 +132,20 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 
 | File | Contents |
 | --- | --- |
-| `student-contribution-amounts.csv` | Maximum yearly student contribution for education, 2017–2027. The 2017 and 2018 rows are university copies of the official amounts and are marked as such |
+| `student-contribution-amounts.csv` | Maximum yearly student contribution for education, 2010–2027, for students who started from 2010 |
+
+## Parliamentary Library HELP chronology
+
+- **Publisher:** Parliamentary Library, Parliament of Australia (C Ey, Research Paper Series 2020–21, updated 23 March 2021)
+- **Source:** https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Chronologies/2020-21/HigherEducation
+- **Licence:** CC BY-NC-ND 3.0 Australia, as stated in the paper. The PDF is not committed; only facts are extracted and cited
+- **Retrieved:** 2026-12-21 (saved by hand; the site refuses automated downloads)
+- **Folder:** `data/raw/aph-higher-education-chronology/`
+
+| File | Committed | Contents |
+| --- | --- | --- |
+| `help-chronology.pdf` | No | The paper |
+| `help-repayment-rates.csv` | Yes | HELP repayment thresholds, 2010–11 to 2019–20, extracted from Appendix B. Checked against the ATO's 2020–21 table, which revealed one typo in the paper |
 
 ## Homes Victoria Rental Report
 

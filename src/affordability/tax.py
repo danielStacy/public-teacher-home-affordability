@@ -25,10 +25,19 @@ class TaxRates:
     medicare_levy: pd.DataFrame
 
 
-def load_rates(folder: Path) -> TaxRates:
+def load_rates(folder: Path, older_help_repayment: Path | None = None) -> TaxRates:
+    """Rates from the ATO folder. `older_help_repayment` adds HELP thresholds for earlier
+    years from another source; it must not repeat any year the ATO file has."""
+    help_repayment = pd.read_csv(folder / "help-repayment-rates.csv")
+    if older_help_repayment is not None:
+        older = pd.read_csv(older_help_repayment)
+        repeated = set(older["income_year"]) & set(help_repayment["income_year"])
+        if repeated:
+            raise ValueError(f"HELP repayment years in both files: {sorted(repeated)}")
+        help_repayment = pd.concat([older, help_repayment], ignore_index=True)
     return TaxRates(
         income_tax=pd.read_csv(folder / "income-tax-rates.csv"),
-        help_repayment=pd.read_csv(folder / "help-repayment-rates.csv"),
+        help_repayment=help_repayment,
         lmito=pd.read_csv(folder / "low-middle-income-tax-offset.csv"),
         medicare_levy=pd.read_csv(folder / "medicare-levy.csv"),
     )

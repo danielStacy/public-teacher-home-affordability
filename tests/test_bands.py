@@ -68,3 +68,11 @@ def test_census_night_salaries_from_agreement():
     rates = bands.load_pay_rates(PAY)
     assert bands.salary_on(rates, "1-1", bands.CENSUS_NIGHT) == 72058
     assert bands.salary_on(rates, "2-6", bands.CENSUS_NIGHT) == 108003
+
+
+@pytest.mark.skipif(not PAY.exists(), reason="pay rates file not present")
+def test_2013_agreement_rates_hold_until_april_2017():
+    rates = bands.load_pay_rates(PAY)
+    assert bands.salary_on(rates, "1-1", date(2015, 8, 1)) == 63356
+    assert bands.salary_on(rates, "2-6", date(2017, 3, 31)) == 94961
+    assert bands.salary_on(rates, "2-6", date(2017, 4, 1)) == 98047
