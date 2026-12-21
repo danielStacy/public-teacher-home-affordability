@@ -1,6 +1,6 @@
 # Data sources
 
-Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, the files in `ato-tax-rates/`, extracted from ATO web pages, and `education-student-contributions/student-contribution-amounts.csv`, extracted from department documents (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
+Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, the files in `ato-tax-rates/`, extracted from ATO web pages, `education-student-contributions/student-contribution-amounts.csv`, and `aph-higher-education-chronology/help-repayment-rates.csv`, extracted from published documents (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
 
 ## Valuer-General Victoria, Property Sales Statistics
 
@@ -121,9 +121,9 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 
 ## Student contribution amounts for education
 
-- **Publisher:** Department of Education (2019–2027); university copies for 2017 and 2018
-- **Source:** [Funding clusters and indexed rates](https://www.education.gov.au/higher-education-loan-program/approved-hep-information/funding-clusters-and-indexed-rates); the folder's [README](../data/raw/education-student-contributions/README.md) lists every document
-- **Licence:** CC BY 4.0 (Department of Education content); the 2017 and 2018 figures are cited facts from university pages
+- **Publisher:** Department of Education (2019–2027); Parliamentary Library compilation (2010–2018)
+- **Source:** [Funding clusters and indexed rates](https://www.education.gov.au/higher-education-loan-program/approved-hep-information/funding-clusters-and-indexed-rates) and the Parliamentary Library chronology (below); the folder's [README](../data/raw/education-student-contributions/README.md) lists every document
+- **Licence:** CC BY 4.0 (Department of Education); the 2010–2018 figures are facts cited to a CC BY-NC-ND paper
 - **Retrieved:** 2026-12-21
 - **Folder:** `data/raw/education-student-contributions/`
 
@@ -131,7 +131,20 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 
 | File | Contents |
 | --- | --- |
-| `student-contribution-amounts.csv` | Maximum yearly student contribution for education, 2017–2027. The 2017 and 2018 rows are university copies of the official amounts and are marked as such |
+| `student-contribution-amounts.csv` | Maximum yearly student contribution for education, 2010–2027, for students who started from 2010 |
+
+## Parliamentary Library HELP chronology
+
+- **Publisher:** Parliamentary Library, Parliament of Australia (C Ey, Research Paper Series 2020–21, updated 23 March 2021)
+- **Source:** https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Chronologies/2020-21/HigherEducation
+- **Licence:** CC BY-NC-ND 3.0 Australia, as stated in the paper. The PDF is not committed; only facts are extracted and cited
+- **Retrieved:** 2026-12-21 (saved by hand; the site refuses automated downloads)
+- **Folder:** `data/raw/aph-higher-education-chronology/`
+
+| File | Committed | Contents |
+| --- | --- | --- |
+| `help-chronology.pdf` | No | The paper |
+| `help-repayment-rates.csv` | Yes | HELP repayment thresholds, 2010–11 to 2019–20, extracted from Appendix B. Checked against the ATO's 2020–21 table, which revealed one typo in the paper |
 
 ## Homes Victoria Rental Report
 

@@ -5,12 +5,14 @@ e6be7af2fc4670375d49dfd9d83c98d48eea5049d038327d8eea94b598c7c9a3  data/raw/abs-a
 4c4bd9e44c046376376ff7d1d6289403b4d3191399e9188df03fd35e52db069b  data/raw/abs-census-2021/2021Census_geog_desc_1st_2nd_3rd_release.xlsx
 93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064  data/raw/abs-census-2021/CreativeCommons_Licensing_readme.txt
 eb64a3ceb4537b673edf67226e7f199364564fd486a1bd12c538f1a2274b9727  data/raw/abs-census-2021/Metadata_2021_GCP_DataPack_R1_R2.xlsx
+f69f8f6abf58a33e6f88d53ac9e184fb1aabb0016fdb0ea1e59504700f9a4085  data/raw/aph-higher-education-chronology/help-chronology.pdf
+871eb0ee62a44e650c27ca6cbe9c36694211a179885255d6cd05c0da4706b994  data/raw/aph-higher-education-chronology/help-repayment-rates.csv
 a3d2bba88b7b93ffc82485cc948a698e1cd62fd5e0c87fc40ff1fc1eefa600c7  data/raw/ato-tax-rates/help-indexation-rates.csv
 0a8327bd2a02ca22570bfa45615c28deef0ab3b9b705f8189a38c7b5a1fb756e  data/raw/ato-tax-rates/help-repayment-rates.csv
 46cea11be31df80c1c713aee3c7fc5e64b709c964faa80bce903a7614460e268  data/raw/ato-tax-rates/income-tax-rates.csv
 e2876da1a8eba0cfe3af0d3077548dedb7dd54824b96556916d5c70adce07182  data/raw/ato-tax-rates/low-middle-income-tax-offset.csv
 cffaf3e54f3ee714f3267705b6f65358241c6b8cd8612d7b9406f95231b36bb3  data/raw/ato-tax-rates/medicare-levy.csv
-d49564ae4c0c57bd39e6d294d497b825ddefc10731cf392c96dddbcc91114f1f  data/raw/education-student-contributions/student-contribution-amounts.csv
+cc44929c5585aa371ab005085225e598b78fcc7ed56eea4d481ff9e5edfaaf84  data/raw/education-student-contributions/student-contribution-amounts.csv
 df3e61a0a865e9fff236c9fe58013b4333d268e223b0258c9d7c22710e5bb997  data/raw/homes-vic-rental-report/moving-annual-median-rent-suburb-and-town-june-quarter-2026.xlsx
 fa4b7d9ea4f2dc77946232e72bf4c2674c61f67fbf4413c7121bc4be94670070  data/raw/vgv-property-sales/a-guide-to-property-values-2025.pdf
 b6220620f5ac4a586625d0d2adfbab4e82925531b34abfbefb67f926986e6249  data/raw/vgv-property-sales/houses-by-suburb-2015-2025.xlsx

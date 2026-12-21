@@ -54,7 +54,7 @@ Cite every source with its retrieval date. Record each in `docs/data-sources.md`
 | ABS Lending Indicators | State-level average loan sizes (plausibility check only) | https://www.abs.gov.au/statistics/economy/finance/lending-indicators/latest-release |
 | Victorian Government Schools Agreements 2017, 2022 and 2026 (Department of Education) | Teacher pay rates, extracted to `teacher-pay-rates.csv` | See `docs/data-sources.md` |
 
-Still to source, with retrieval dates: ABS Wage Price Index, ABS CPI, RBA interest rates, income tax and HECS rates, State Revenue Office Victoria land transfer (stamp) duty rates and first home buyer concessions, and the Homes Victoria Rental Report (new-lease median rents by dwelling type and bedrooms; check its licence and suburb groupings).
+Still to source, with retrieval dates: ABS Wage Price Index, ABS CPI, RBA interest rates, and State Revenue Office Victoria land transfer (stamp) duty rates and first home buyer concessions. Income tax, HELP and the Homes Victoria Rental Report are sourced (see `docs/data-sources.md`).
 
 ### Licence and attribution
 
@@ -141,7 +141,8 @@ data/raw/              one folder per source, named <publisher>-<dataset>/
                        exceptions, extracted because no data file is published:
                        vic-schools-agreements/teacher-pay-rates.csv (from the agreement PDFs)
                        ato-tax-rates/*.csv (from ATO web pages) and
-                       education-student-contributions/*.csv; see each folder's README
+                       education-student-contributions/*.csv and
+                       aph-higher-education-chronology/*.csv; see each folder's README
                        reference PDFs and files over 5 MB are not committed
 data/processed/        Parquet written by src/ (not committed; rebuilt from raw/)
 data/tableau/          CSV exports for Tableau (only if Tableau is used)

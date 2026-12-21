@@ -68,4 +68,28 @@ def test_2021_graduate_debt_from_course_fees():
 
 def test_missing_fee_year_raises():
     with pytest.raises(ValueError):
-        help_debt.track_balance(TAX_RATES, HELP_RATES, 2016, {"2020-21": 0})
+        help_debt.track_balance(TAX_RATES, HELP_RATES, 2010, {"2020-21": 0})  # fees start in 2010
+
+
+OLDER_THRESHOLDS = RAW / "aph-higher-education-chronology" / "help-repayment-rates.csv"
+
+
+def test_older_thresholds_load_alongside_ato():
+    rates = tax.load_rates(RAW / "ato-tax-rates", OLDER_THRESHOLDS)
+    # 2015-16: 5% on the whole income up to $69,949, then 5.5% from $69,950
+    assert tax.help_repayment(rates, "2015-16", 69_949) == pytest.approx(0.05 * 69_949)
+    assert tax.help_repayment(rates, "2015-16", 69_950) == pytest.approx(0.055 * 69_950)
+
+
+def test_older_thresholds_must_not_repeat_ato_years(tmp_path):
+    repeat = tmp_path / "repeat.csv"
+    repeat.write_text("income_year,income_from_aud,method,base_aud,rate,over_aud,source\n2020-21,0,nil,0,0,0,x\n")
+    with pytest.raises(ValueError):
+        tax.load_rates(RAW / "ato-tax-rates", repeat)
+
+
+def test_2015_graduate_debt_from_course_fees():
+    # Studied 2012-2015 (Appendix A Band 1 fees); balance at graduation before any repayment.
+    rows = help_debt.track_balance(TAX_RATES, HELP_RATES, 2015, {"2015-16": 0}).set_index("income_year")
+    fees = 5648 * 1.020 * 1.026 * 1.021 + 5868 * 1.026 * 1.021 + 6044 * 1.021 + 6152
+    assert rows.loc["2015-16", "closing_balance"] == pytest.approx(fees)

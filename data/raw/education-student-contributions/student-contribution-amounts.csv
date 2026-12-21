@@ -1,6 +1,13 @@
 year,max_student_contribution_aud,funding_group,source_document,official
-2017,6349,Band 1 (includes education),QUT 2017 handbook fee tables,false
-2018,6444,Band 1 (includes education),University of Adelaide historical student contributions,false
+2010,5310,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2011,5442,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2012,5648,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2013,5868,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2014,6044,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2015,6152,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2016,6256,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2017,6349,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
+2018,6444,Band 1 (includes education from 2010),"APH HELP chronology, Appendix A, p. 23",true
 2019,6566,Funding cluster 4: Education,2019 indexed rates,true
 2020,6684,Funding cluster 4: Education,2020 indexed rates,true
 2021,3950,Funding cluster 2: Education,2021 indexed rates,true
