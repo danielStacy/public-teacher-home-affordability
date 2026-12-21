@@ -1,0 +1,6 @@
+concession,from,to,date_basis,value_above_aud,value_up_to_aud,method,reduction,source
+principal_place_of_residence,2008-05-06,,contract,0,550000,schedule,,"duties-ppr-rates-as-at-june-2019.csv; Duties Act s. 57J"
+first_home_buyer_reduction,2014-09-01,2017-06-30,settlement from; contract to,0,600000,share,0.5,"first-home-duty-rates.csv"
+first_home_buyer_exemption,2017-07-01,,contract,0,600000,share,1.0,"SRO first home buyer page; Duties Act s. 57JA(1)"
+first_home_buyer_concession,2017-07-01,,contract,600000,750000,sliding,,"SRO first home buyer page; Duties Act s. 57JA(2)-(3)"
+residential_waiver_established,2020-11-25,2021-06-30,contract,0,1000000,share,0.25,"SRO waiver page"

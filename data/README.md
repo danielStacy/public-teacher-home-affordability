@@ -4,7 +4,7 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 
 | Folder | Contents | Committed |
 | --- | --- | --- |
-| `raw/<publisher>-<dataset>/` | Files exactly as downloaded, with their original names. Never edited. Exceptions: `teacher-pay-rates.csv` and the files in `ato-tax-rates/`, `education-student-contributions/` and `aph-higher-education-chronology/`, extracted because no data file is published (see each folder's README) | Yes, except reference PDFs and files over 5 MB |
+| `raw/<publisher>-<dataset>/` | Files exactly as downloaded, with their original names. Never edited. Exceptions: `teacher-pay-rates.csv` and the files in `ato-tax-rates/`, `education-student-contributions/` and `aph-higher-education-chronology/`, and two files in `sro-land-transfer-duty/`, extracted because no data file is published (see each folder's README) | Yes, except reference PDFs and files over 5 MB |
 | `processed/` | Parquet files written by the code in `src/` (see below) | No. Rebuilt from `raw/` |
 
 ## Raw data folders
@@ -20,8 +20,9 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 | `education-student-contributions/` | Maximum yearly student contribution for an education degree, 2010–2027 (extracted from department documents and the Parliamentary Library chronology) |
 | `homes-vic-rental-report/` | Homes Victoria Rental Report, moving annual median rents by suburb group and number of bedrooms |
 | `rba-interest-rates/` | RBA cash rate target changes (A2) and average housing loan rates (F6) |
-| `sro-land-transfer-duty/` | State Revenue Office land transfer (stamp) duty rates |
+| `sro-land-transfer-duty/` | State Revenue Office land transfer (stamp) duty rates, and the rate schedules and concessions extracted from them |
 | `vgv-property-sales/` | Valuer-General Victoria, suburb median sale prices |
+| `vic-legislation-duties-act/` | Duties Act 2000 (not committed), used to check the duty rates |
 | `vic-schools-agreements/` | Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
 
 To get a file that isn't committed, download it from the URL in `docs/data-sources.md` and save it in its folder.

@@ -12,7 +12,7 @@ Architectural decisions, newest first. Each records the decision, why it was mad
 - from 1 July 2017, no duty up to $600,000 and a reduced amount up to $750,000;
 - the temporary waiver of 25% for established homes up to $1 million, for contracts from 25 November 2020 to 30 June 2021, applied after the other concessions.
 
-Off-the-plan concessions, the 2021–22 City of Melbourne concession, foreign purchaser duty and pensioner concessions are not modelled. The sale price is taken as the dutiable value.
+Off-the-plan concessions, the 2021–22 City of Melbourne concession, foreign purchaser duty and pensioner concessions are not modelled. The sale price is taken as the dutiable value. The SRO publishes its rates as sentences, so the rules are extracted into two CSVs in `data/raw/sro-land-transfer-duty/` and checked against the Duties Act and the SRO's worked examples, as with the ATO rates.
 
 **Why:** Teachers saving their first deposit are first home buyers, and duty is a large upfront cost that the concessions change sharply around the teacher-band price range. Using the rules of each date keeps the 2021 snapshot and the roll-forward accurate, as with tax and HELP.
 

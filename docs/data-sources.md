@@ -242,7 +242,26 @@ Table F5 (indicator lending rates, from 1959) is not stored. Its housing rates a
 
 They are stored as downloaded, with Windows line endings. `first-home-duty-rates.csv` is in a Windows character set, so a few characters show as `�` in UTF-8 tools.
 
-The files give each rate in words (for example "$350 plus 2.4% of the dutiable value in excess of $25,000"), so the code will read a structured copy extracted from them. The rules since 1 July 2017 for first home buyers (no duty up to $600,000, reduced duty up to $750,000) are only on web pages, not in a file.
+### Extracted files (committed)
+
+| File | Contents |
+| --- | --- |
+| `land-transfer-duty-rates.csv` | General and principal place of residence rate schedules, 13 rows, from the SRO files above and checked against the Duties Act |
+| `duty-concessions.csv` | The five concessions the model applies, with their dates and value limits |
+
+The SRO files give each rate in words (for example "$350 plus 2.4% of the dutiable value in excess of $25,000"), and the rules for first home buyers since 1 July 2017 are only on web pages, so the rules are copied into these two files. The folder's [README](../data/raw/sro-land-transfer-duty/README.md) gives the extraction, the checks and the columns.
+
+## Duties Act 2000 (Victoria)
+
+- **Publisher:** Victorian Legislation (Office of the Chief Parliamentary Counsel)
+- **Source:** [Duties Act 2000](https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000), Authorised Version No. 141, incorporating amendments as at 24 June 2026 ([PDF](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79aa141-authorised.pdf))
+- **Licence:** © State of Victoria. Used for reference only, so the PDF is not committed
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/vic-legislation-duties-act/`
+
+| File | Committed | Contents |
+| --- | --- | --- |
+| `duties-act-2000.pdf` | No | The Act (577 pages). Used: section 28(1), general rates (page 99); section 57J, principal place of residence rates (page 219); section 57JA, the first home buyer exemption and concession formula (pages 220–221) |
 
 ## Sources found, not yet downloaded
 
