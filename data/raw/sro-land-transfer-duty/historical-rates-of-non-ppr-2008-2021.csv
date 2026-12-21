@@ -1,0 +1,5 @@
+﻿Dutiable value range ($),Rate
+"0 to 25,000",1.4% of the dutiable value 
+">25,000 to 130,000","$350 plus 2.4% of the dutiable value in excess of $25,000"
+">130,000 to 960,000 ","$2870 plus 6% of the dutiable value in excess of $130,000"
+"More than 960,000 ",5.5% of the dutiable value

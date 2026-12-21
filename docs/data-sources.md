@@ -165,6 +165,104 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 
 The download had no file name, so it is saved under the last part of its URL. The data comes from bonds lodged with the Residential Tenancies Bond Authority, so it covers new leases only. Each figure is the median of leases that started in the 12 months to the quarter shown, not in that quarter. Areas are named groups of suburbs (for example "Carlton-Parkville"), and the file does not list which suburbs each group contains.
 
+## ABS Consumer Price Index
+
+- **Publisher:** Australian Bureau of Statistics
+- **Source:** [Consumer Price Index, Australia, October 2026](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release), released 2026-11-25, Table 17 ([file](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026/6401017.xlsx))
+- **Licence:** CC BY 4.0 ([ABS copyright](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer))
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/abs-consumer-price-index/`
+
+**Attribution:** Source: Australian Bureau of Statistics, *Consumer Price Index, Australia*, October 2026, licensed under CC BY 4.0.
+
+### Data files (committed)
+
+| File | Contents |
+| --- | --- |
+| `6401017.xlsx` | Quarterly all groups CPI, index numbers and percentage changes, for the eight capital cities and Australia. Melbourne (series A2325811C) runs from the September quarter 1948 to the September quarter 2026 |
+
+The monthly CPI became the ABS's headline measure in late 2025, but its Melbourne series only starts in April 2024, so the quarterly table is used. The ABS re-referenced the quarterly series to line up with the monthly one. This changes the index level, not the ratios between quarters, which are what the model uses.
+
+## ABS Wage Price Index
+
+- **Publisher:** Australian Bureau of Statistics
+- **Source:** [Wage Price Index, Australia, September 2026](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/latest-release), released 2026-11-18, Tables 2b and 4b ([2b](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/sep-2026/634502b.xlsx), [4b](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/sep-2026/634504b.xlsx))
+- **Licence:** CC BY 4.0
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/abs-wage-price-index/`
+
+**Attribution:** Source: Australian Bureau of Statistics, *Wage Price Index, Australia*, September 2026, licensed under CC BY 4.0.
+
+### Data files (committed)
+
+| File | Contents |
+| --- | --- |
+| `634502b.xlsx` | Total hourly rates of pay excluding bonuses, all sectors, by state, quarterly index (original). Victoria is series A2608929K, September quarter 1997 to September quarter 2026. Used to roll 2021 Census incomes forward |
+| `634504b.xlsx` | The same for the public sector. Victoria is series A2609309R. Kept as a sensitivity check |
+
+The Wage Price Index tracks the price of a fixed set of jobs. It leaves out changes in hours worked, promotions and the mix of jobs, so it understates how fast household incomes grow when those change. This is a limitation of the roll-forward.
+
+## RBA interest rates
+
+- **Publisher:** Reserve Bank of Australia; F6 compiled from APRA data
+- **Source:** [Statistical tables](https://www.rba.gov.au/statistics/tables/): A2 ([CSV](https://www.rba.gov.au/statistics/tables/csv/a2-data.csv)) and F6 ([CSV](https://www.rba.gov.au/statistics/tables/csv/f6-data.csv)), published 2026-12-08 (A2) and 2026-12-07 (F6)
+- **Licence:** A2 is the RBA's own (the cash rate terms in section 4 of the [RBA copyright notice](https://www.rba.gov.au/copyright/): use with attribution, without implying RBA endorsement). F6 is sourced "APRA, RBA", so it is third-party material under the RBA notice and is used under APRA's CC BY 4.0 licence ([APRA copyright](https://www.apra.gov.au/copyright))
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/rba-interest-rates/`
+
+**Attribution:** Source: Reserve Bank of Australia, statistical tables A2 and F6; F6 includes data from the Australian Prudential Regulation Authority, licensed under CC BY 4.0. The RBA does not endorse this analysis.
+
+### Data files (committed)
+
+| File | Contents |
+| --- | --- |
+| `a2-data.csv` | Every change to the cash rate target, January 1990 to November 2026 |
+| `f6-data.csv` | Average interest rates on housing loans, monthly, July 2019 to October 2026, by owner-occupier or investor, variable or fixed, and new or outstanding loans. The model uses new owner-occupier variable loans, all institutions (FLRHOFVA) |
+
+Table F5 (indicator lending rates, from 1959) is not stored. Its housing rates are CANSTAR data, which the RBA notice says cannot be reproduced or adapted without CANSTAR's permission. Its discounted variable rate averaged 5.79% from July 2004 to November 2026 (checked on 2026-12-21), which is quoted only as a check on the historical average scenario.
+
+## SRO land transfer duty
+
+- **Publisher:** State Revenue Office Victoria
+- **Source:** [current rates](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates) and [historical rates](https://www.sro.vic.gov.au/about-us/rates-and-statistics/historical-rates) pages; the CSVs are the "Download this data" files on each page. Also the pages on the [first home buyer exemption or concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/first-home-buyers/first-home-buyer-duty-exemption-or-concession), the [principal place of residence concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/principal-place-residence-duty-concession) and the [2020–21 waiver](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/residential-property-1-million/waiver-residential-property-transactions-1-million)
+- **Licence:** CC BY 4.0 ([SRO copyright](https://www.sro.vic.gov.au/about-us/terms-rights-and-access/copyright))
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/sro-land-transfer-duty/`
+
+**Attribution:** © State of Victoria (State Revenue Office), licensed under CC BY 4.0.
+
+### Data files (committed)
+
+| File | Page | Contents |
+| --- | --- | --- |
+| `duties-non-ppr-rates-2021.csv` | [General rates, current](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) | General rates for contracts from 1 July 2021 |
+| `historical-rates-of-non-ppr-2008-2021.csv` | [General rates, historical](https://www.sro.vic.gov.au/about-us/rates-and-statistics/historical-rates/land-transfer-duty-non-principal-place-residence-historical-rates) | General rates for contracts from 6 May 2008 to 30 June 2021 |
+| `duties-ppr-rates-as-at-june-2019.csv` | [Principal place of residence rates](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-principal-place-residence-current-rates) | Concessional rates for a home up to $550,000, contracts from 6 May 2008 |
+| `first-home-duty-rates.csv` | [First home buyer duty reduction](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/duty-reduction-first-home-buyers-current-rates) | The 50% first home buyer reduction for settlements from 1 September 2014 to contracts before 1 July 2017 |
+
+They are stored as downloaded, with Windows line endings. `first-home-duty-rates.csv` is in a Windows character set, so a few characters show as `�` in UTF-8 tools.
+
+### Extracted files (committed)
+
+| File | Contents |
+| --- | --- |
+| `land-transfer-duty-rates.csv` | General and principal place of residence rate schedules, 13 rows, from the SRO files above and checked against the Duties Act |
+| `duty-concessions.csv` | The five concessions the model applies, with their dates and value limits |
+
+The SRO files give each rate in words (for example "$350 plus 2.4% of the dutiable value in excess of $25,000"), and the rules for first home buyers since 1 July 2017 are only on web pages, so the rules are copied into these two files. The folder's [README](../data/raw/sro-land-transfer-duty/README.md) gives the extraction, the checks and the columns.
+
+## Duties Act 2000 (Victoria)
+
+- **Publisher:** Victorian Legislation (Office of the Chief Parliamentary Counsel)
+- **Source:** [Duties Act 2000](https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000), Authorised Version No. 141, incorporating amendments as at 24 June 2026 ([PDF](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79aa141-authorised.pdf))
+- **Licence:** © State of Victoria. Used for reference only, so the PDF is not committed
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/vic-legislation-duties-act/`
+
+| File | Committed | Contents |
+| --- | --- | --- |
+| `duties-act-2000.pdf` | No | The Act (577 pages). Used: section 28(1), general rates (page 99); section 57J, principal place of residence rates (page 219); section 57JA, the first home buyer exemption and concession formula (pages 220–221) |
+
 ## Sources found, not yet downloaded
 
 Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date and licence, and add it to `data/SHA256SUMS`.
@@ -179,8 +277,6 @@ Found on 2026-12-15. When a file is downloaded, move it into its own section abo
 
 | Need | Source | Licence | Notes |
 | --- | --- | --- | --- |
-| Stamp duty | State Revenue Office, [principal place of residence rates](https://sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-principal-place-residence-current-rates) | CC BY 4.0 ([SRO copyright](https://www.sro.vic.gov.au/copyright)) | |
-| First home buyer duty relief | State Revenue Office, [exemption or concession](https://sro.vic.gov.au/first-home-owner/exemption-concession-reduction) and [historic rates](https://www.sro.vic.gov.au/rates-taxes-duties-and-levies/duty-rates-for-first-home-buyers) | CC BY 4.0 | No duty up to $600,000, reduced duty up to $750,000 |
 | 5% deposit scheme | Housing Australia, [changes from 1 October 2025](https://www.housingaustralia.gov.au/media/unlimited-places-higher-property-price-caps-first-homebuyers-1-october-2025) | To check | No income caps or place limits; Melbourne price cap $950,000. The 2021 settings still need checking |
 | Lenders mortgage insurance | None public | | Will be a named assumption |
 
@@ -191,13 +287,9 @@ Found on 2026-12-15. When a file is downloaded, move it into its own section abo
 | Living cost growth | ABS, [Selected Living Cost Indexes](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/selected-living-cost-indexes-australia/latest-release) | CC BY 4.0 | Employee households series; national only |
 | Lenders' living expense floor | Melbourne Institute, [Household Expenditure Measure](https://melbourneinstitute.unimelb.edu.au/research/family-and-labour-economics/projects/2012/household-expenditure-measure-quarterly-updates) | Subscription only | Not usable. Needs a stand-in assumption |
 
-### Prices, wages and interest rates
+### Lending rules
 
 | Need | Source | Licence | Notes |
 | --- | --- | --- | --- |
-| Inflation | ABS, [Consumer Price Index](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release) | CC BY 4.0 | Melbourne index in the time series spreadsheets. The monthly CPI is now the headline measure |
-| Wage growth | ABS, [Wage Price Index](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/latest-release) | CC BY 4.0 | Victorian public sector series |
-| Mortgage rates, long history | RBA, [statistical tables](https://www.rba.gov.au/statistics/tables/): F5 indicator lending rates | CC BY 4.0 ([RBA copyright](https://www.rba.gov.au/copyright/)) | Advertised standard variable rates; borrowers usually pay less |
-| Mortgage rates actually paid | RBA, F6 housing lending rates | CC BY 4.0 | New and existing loans, from 2019 only |
 | Serviceability buffer and DTI limit | APRA, [macroprudential settings, November 2026](https://apra.gov.au/news-and-publications/update-apras-macroprudential-settings-november-2026) and [DTI limit](https://www.apra.gov.au/news-and-publications/apra-limit-high-debt-income-home-loans-constrain-riskier-lending) | To check | Buffer 3 percentage points (2.5 before October 2021; confirm). From February 2026, at most 20% of new lending at a DTI of 6 or more |
 | Average loan sizes (plausibility check) | ABS, [Lending Indicators](https://www.abs.gov.au/statistics/economy/finance/lending-indicators/latest-release) | CC BY 4.0 | |

@@ -52,9 +52,12 @@ Cite every source with its retrieval date. Record each in `docs/data-sources.md`
 | Data.Vic record, median house by suburb time series | Licence and metadata | https://discover.data.vic.gov.au/dataset/victorian-property-sales-report-median-house-by-suburb-time-series |
 | ABS Census 2021 (DataPacks, GeoPackages) | Suburb household income and mortgage repayment medians | https://abs.gov.au/census/2021-data-releases |
 | ABS Lending Indicators | State-level average loan sizes (plausibility check only) | https://www.abs.gov.au/statistics/economy/finance/lending-indicators/latest-release |
+| ABS Consumer Price Index and Wage Price Index | Inflation (Melbourne) and the income roll-forward (Victoria) | See `docs/data-sources.md` |
+| RBA statistical tables A2 and F6 | Cash rate and housing loan rates, for interest rate scenarios | See `docs/data-sources.md` |
+| State Revenue Office Victoria | Land transfer (stamp) duty rates and concessions | See `docs/data-sources.md` |
 | Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (Department of Education; 2013 from the Fair Work Commission) | Teacher pay rates, extracted to `teacher-pay-rates.csv` | See `docs/data-sources.md` |
 
-Still to source, with retrieval dates: ABS Wage Price Index, ABS CPI, RBA interest rates, and State Revenue Office Victoria land transfer (stamp) duty rates and first home buyer concessions. Income tax, HELP and the Homes Victoria Rental Report are sourced (see `docs/data-sources.md`).
+Still to source: lending rules (the APRA serviceability buffer, the 5% deposit scheme). Income tax, HELP, rents, prices, wages, interest rates and stamp duty are sourced (see `docs/data-sources.md`).
 
 ### Licence and attribution
 
@@ -140,9 +143,11 @@ data/raw/              one folder per source, named <publisher>-<dataset>/
                        files keep their original names and are never edited
                        exceptions, extracted because no data file is published:
                        vic-schools-agreements/teacher-pay-rates.csv (from the agreement PDFs)
-                       ato-tax-rates/*.csv (from ATO web pages) and
-                       education-student-contributions/*.csv and
-                       aph-higher-education-chronology/*.csv; see each folder's README
+                       ato-tax-rates/*.csv (from ATO web pages),
+                       education-student-contributions/*.csv,
+                       aph-higher-education-chronology/*.csv and
+                       sro-land-transfer-duty/{land-transfer-duty-rates,duty-concessions}.csv;
+                       see each folder's README
                        reference PDFs and files over 5 MB are not committed
 data/processed/        Parquet written by src/ (not committed; rebuilt from raw/)
 data/tableau/          CSV exports for Tableau (only if Tableau is used)

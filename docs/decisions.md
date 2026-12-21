@@ -2,6 +2,44 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-21: Stamp duty follows the rules on the purchase date
+
+**Decision:** Each modelled purchase pays the land transfer duty that applied on its date, for a first home buyer buying an established home to live in:
+
+- general rates (contracts from 6 May 2008; the premium rate over $2 million from 1 July 2021);
+- the principal place of residence concession, up to $550,000;
+- for first home buyers before 1 July 2017, the 50% duty reduction (from 1 September 2014), up to $600,000. Smaller reductions applied from 2011, but the sales data starts in 2015;
+- from 1 July 2017, no duty up to $600,000 and a reduced amount up to $750,000;
+- the temporary waiver of 25% for established homes up to $1 million, for contracts from 25 November 2020 to 30 June 2021, applied after the other concessions.
+
+Off-the-plan concessions, the 2021–22 City of Melbourne concession, foreign purchaser duty and pensioner concessions are not modelled. The sale price is taken as the dutiable value. The SRO publishes its rates as sentences, so the rules are extracted into two CSVs in `data/raw/sro-land-transfer-duty/` and checked against the Duties Act and the SRO's worked examples, as with the ATO rates.
+
+**Why:** Teachers saving their first deposit are first home buyers, and duty is a large upfront cost that the concessions change sharply around the teacher-band price range. Using the rules of each date keeps the 2021 snapshot and the roll-forward accurate, as with tax and HELP.
+
+**Trade-offs:** First home buyer status assumes neither partner has owned a home. The model treats every sale as an established home, which understates the relief on new units bought off the plan. The 2020–21 waiver was temporary, so the 2021 snapshot is shown with it, and its effect is stated.
+
+## 2026-12-21: Interest rate scenarios come from RBA table F6 and the cash rate
+
+**Decision:** The three interest rate scenarios use the average rate on new owner-occupier variable loans (RBA table F6, from July 2019):
+
+- **low:** the lowest F6 rate;
+- **recent peak:** the highest F6 rate;
+- **historical average:** the mean cash rate target since July 2004 (table A2) plus the mean F6 margin over the cash rate.
+
+The start of the average (`AVERAGE_FROM`) is a named parameter. The values are calculated from the files, not typed in.
+
+**Why:** F6 shows the rates borrowers actually pay, and it is published under a licence that allows the data to be committed and shown. The RBA's longer history of bank rates (table F5) is CANSTAR data, which needs CANSTAR's permission to reproduce. F6 is too short for a historical average on its own, so the cash rate carries the history and F6 supplies the margin. With data to November 2026 this gives about 5.5%, close to F5's discounted variable average since July 2004 (5.8%), which is used only as a check.
+
+**Trade-offs:** The margin over the cash rate is assumed constant, but it ranged from 1.6 to 2.8 percentage points even within 2019–2026. The average depends on the start date. Rates are scenarios, not forecasts.
+
+## 2026-12-21: Prices use Melbourne CPI; incomes roll forward with the Victorian Wage Price Index
+
+**Decision:** Real values use the quarterly all groups CPI for Melbourne. The roll-forward of 2021 Census incomes uses the Wage Price Index for Victoria, all sectors (`WPI_SERIES`). The Victorian public sector index is kept as a sensitivity check.
+
+**Why:** Melbourne CPI matches where the costs fall, and the quarterly series covers every year the model needs (the monthly one starts in 2024). Census income describes everyone living in a suburb, who work across all sectors, so the all-sector index fits better than the public sector one. Teachers' own pay comes from their agreements, not from an index.
+
+**Trade-offs:** The Wage Price Index holds the mix of jobs fixed, so it leaves out promotions, changes in hours and changes in who lives in a suburb. Rolled-forward incomes are estimates, and are labelled as such.
+
 ## 2026-12-21: Older HELP thresholds and fees come from the Parliamentary Library chronology
 
 **Decision:** HELP repayment thresholds for 2010–11 to 2019–20 and education fees for 2010–2018 are extracted from the Parliamentary Library's HELP chronology (2021) into `data/raw/aph-higher-education-chronology/help-repayment-rates.csv` and `student-contribution-amounts.csv`. The ATO file stays the source from 2020–21. `tax.load_rates` takes the older file as an optional second source and refuses any year that appears in both. The paper's 2017 and 2018 fees replace the university copies.
