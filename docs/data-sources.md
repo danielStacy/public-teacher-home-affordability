@@ -1,6 +1,6 @@
 # Data sources
 
-Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, and the files in `ato-tax-rates/`, extracted from ATO web pages (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
+Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, the files in `ato-tax-rates/`, extracted from ATO web pages, and `education-student-contributions/student-contribution-amounts.csv`, extracted from department documents (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
 
 ## Valuer-General Victoria, Property Sales Statistics
 
@@ -115,8 +115,23 @@ This file was not downloaded, so its accuracy rests on the checks made during ex
 | `help-repayment-rates.csv` | HELP repayment thresholds and rates, 2020–21 to 2026–27. The method changes in 2025–26 |
 | `low-middle-income-tax-offset.csv` | Low and middle income tax offset, 2020–21 and 2021–22 |
 | `medicare-levy.csv` | Medicare levy rate (2%), 2020–21 to 2026–27 |
+| `help-indexation-rates.csv` | HELP indexation rates, 2013–2026, from the [indexation rates page](https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates) |
 
 The ATO publishes these rates only as web pages, so they were extracted and checked against the pages and the ATO's worked examples. The folder's README describes the extraction, the checks and the columns.
+
+## Student contribution amounts for education
+
+- **Publisher:** Department of Education (2019–2027); university copies for 2017 and 2018
+- **Source:** [Funding clusters and indexed rates](https://www.education.gov.au/higher-education-loan-program/approved-hep-information/funding-clusters-and-indexed-rates); the folder's [README](../data/raw/education-student-contributions/README.md) lists every document
+- **Licence:** CC BY 4.0 (Department of Education content); the 2017 and 2018 figures are cited facts from university pages
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/education-student-contributions/`
+
+### Extracted file (committed)
+
+| File | Contents |
+| --- | --- |
+| `student-contribution-amounts.csv` | Maximum yearly student contribution for education, 2017–2027. The 2017 and 2018 rows are university copies of the official amounts and are marked as such |
 
 ## Homes Victoria Rental Report
 

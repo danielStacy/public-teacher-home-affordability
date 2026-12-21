@@ -8,6 +8,7 @@ Individual income tax, HELP repayment, tax offset and Medicare levy rates for Au
 | `help-repayment-rates.csv` | Compulsory HELP (study and training loan) repayment thresholds and rates |
 | `low-middle-income-tax-offset.csv` | Low and middle income tax offset (LMITO), 2020–21 and 2021–22, its last year |
 | `medicare-levy.csv` | Medicare levy rate |
+| `help-indexation-rates.csv` | HELP indexation rate applied on 1 June each year, 2013–2026 |
 
 ## Sources
 
@@ -16,6 +17,7 @@ Retrieved on 2026-12-21. The `source` column in each file names the table on the
 - [Tax rates – Australian residents](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents)
 - [Study and training support loans rates and repayment thresholds](https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds)
 - [Low and middle income earner tax offsets](https://www.ato.gov.au/forms-and-instructions/low-and-middle-income-earner-tax-offsets)
+- [Study and training loan indexation rates](https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates) (retrieved 2026-12-21; the 2023 and 2024 rates are the revised ones)
 - [What is the Medicare levy](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy)
 
 **Licence:** © Australian Taxation Office for the Commonwealth of Australia. The [ATO copyright notice](https://www.ato.gov.au/about-ato/using-our-website/copyright-notice) allows the material to be copied, adapted and distributed, as long as nothing suggests the ATO endorses this project.
@@ -46,6 +48,8 @@ All amounts are whole Australian dollars, nominal. `income_year` is the financia
 | `marginal` | `base_aud` + `rate` × (repayment income − `over_aud`) (from 2025–26) |
 
 **`low-middle-income-tax-offset.csv`:** offset = `base_aud` + `rate` × (taxable income − `over_aud`), at most `max_aud`. The offset can only reduce tax to zero.
+
+**`help-indexation-rates.csv`:** `indexation_year` is the calendar year whose 1 June the `rate` applies on. From 2023 the rate is the lower of CPI and WPI growth, and the 2023 and 2024 rates were cut retrospectively (from 7.1% and 4.7%).
 
 **`medicare-levy.csv`:** `rate` × taxable income. Reductions for low incomes and the Medicare levy surcharge are not included: no reference teacher's income is low enough for a reduction, and the surcharge depends on private hospital cover, which is a modelling assumption.
 

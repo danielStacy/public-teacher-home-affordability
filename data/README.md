@@ -4,7 +4,7 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 
 | Folder | Contents | Committed |
 | --- | --- | --- |
-| `raw/<publisher>-<dataset>/` | Files exactly as downloaded, with their original names. Never edited. Exceptions: `teacher-pay-rates.csv` and the files in `ato-tax-rates/`, extracted because no data file is published (see each folder's README) | Yes, except reference PDFs and files over 5 MB |
+| `raw/<publisher>-<dataset>/` | Files exactly as downloaded, with their original names. Never edited. Exceptions: `teacher-pay-rates.csv` and the files in `ato-tax-rates/` and `education-student-contributions/`, extracted because no data file is published (see each folder's README) | Yes, except reference PDFs and files over 5 MB |
 | `processed/` | Parquet files written by the code in `src/` (see below) | No. Rebuilt from `raw/` |
 
 ## Raw data folders
@@ -15,6 +15,7 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 | `abs-census-2021/` | ABS Census 2021, suburb medians (table G02), household income by household type (G33) and metadata |
 | `abs-asgs-2021/` | ABS allocation files linking suburbs to Greater Melbourne (not committed) |
 | `ato-tax-rates/` | ATO income tax, HELP repayment, tax offset and Medicare levy rates, 2020–21 to 2026–27 (extracted from web pages) |
+| `education-student-contributions/` | Maximum yearly student contribution for an education degree, 2017–2027 (extracted from department documents and two university copies) |
 | `homes-vic-rental-report/` | Homes Victoria Rental Report, moving annual median rents by suburb group and number of bedrooms |
 | `vic-schools-agreements/` | Victorian Government Schools Agreements 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
 
