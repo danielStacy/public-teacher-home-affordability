@@ -2,6 +2,20 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-21: Rent and living costs while saving for a deposit
+
+**Decision:** Savings are modelled as a budget: after-tax income − rent − other living costs. Rent is the new-lease median from the Homes Victoria Rental Report, in the suburbs matched to each reference teacher, with the 2021 Census median rent as a cross-check. Three renting households:
+
+- single, living alone: a one-bedroom unit;
+- single, sharing: an equal share of a three-bedroom house (`HOUSEMATES = 3`, the teacher included);
+- couple: a two-bedroom unit.
+
+Other living costs are a fixed weekly amount per adult, indexed by CPI over time (`LIVING_COSTS_WEEKLY`), tested at low, middle and high values.
+
+**Why:** Rent is a renter's largest cost while saving, so a fixed saving rate would hide its effect. Renting in the matched suburbs keeps the renting and buying stories in the same places. Sharing is common for early-career teachers and roughly halves a single person's rent, so leaving it out would overstate how long saving takes. New-lease rents are what someone moving now pays, and the quarterly series supports the roll-forward. A fixed amount is more transparent than a share of income, and living costs rise less than proportionally with pay. The usual benchmark, the Household Expenditure Measure, is not openly available.
+
+**Trade-offs:** The Rental Report uses groups of suburbs, so it needs a concordance to Census suburbs. The living cost figure is an assumption, not an observation, so its sensitivity has to be shown. Sharing assumes equal shares and ignores bills split differently.
+
 ## 2026-12-17: Which teachers and households are modelled
 
 **Decision:** Three reference teachers on the classroom teacher scale: graduate (step 1-1), mid-career (2-1) and top of scale (2-6). Each is modelled as a single income and as a couple of two teachers on the same step. All four combinations of household (single, couple) and property type (house, unit) are calculated. The write-up leads with single and unit, and couple and house. Single and house is shown as a contrast.
