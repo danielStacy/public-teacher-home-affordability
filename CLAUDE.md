@@ -140,7 +140,8 @@ data/raw/              one folder per source, named <publisher>-<dataset>/
                        files keep their original names and are never edited
                        exceptions, extracted because no data file is published:
                        vic-schools-agreements/teacher-pay-rates.csv (from the agreement PDFs)
-                       and ato-tax-rates/*.csv (from ATO web pages); see each folder's README
+                       ato-tax-rates/*.csv (from ATO web pages) and
+                       education-student-contributions/*.csv; see each folder's README
                        reference PDFs and files over 5 MB are not committed
 data/processed/        Parquet written by src/ (not committed; rebuilt from raw/)
 data/tableau/          CSV exports for Tableau (only if Tableau is used)
