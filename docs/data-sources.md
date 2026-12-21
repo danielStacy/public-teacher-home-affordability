@@ -76,26 +76,27 @@ Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have 
 
 ## Victorian Government Schools Agreements
 
-- **Publisher:** Department of Education, Victoria
+- **Publisher:** Department of Education, Victoria (the 2013 agreement: Fair Work Commission's published copy)
 - **Licence:** © State of Victoria. No open licence is stated, so the PDFs are not committed. The pay rates are copied into a small CSV that cites the agreement and clause for each rate (see below).
-- **Retrieved:** 2026-12-15
+- **Retrieved:** 2026-12-15 (2013 agreement: 2026-12-21)
 - **Folder:** `data/raw/vic-schools-agreements/`
 
 ### Data files (not committed)
 
 | File | Agreement | Source |
 | --- | --- | --- |
+| `vgsa-2013.pdf` | 2013 agreement (AE402151), with the approval decision [2013] FWCA 4336 as page 1. Teacher pay rates are in Schedule 1, clause 1.2, from 10 July 2013 to 1 August 2015. A scanned document (35 MB) | [Fair Work Commission](https://www.fwc.gov.au/document-view/agreements/victorian-government-schools-agreement-2013) |
 | `VGSA-2017.pdf` | 2017 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 1 April 2017 to 1 October 2020 | The department's copy, archived by the [Internet Archive on 2020-11-12](https://web.archive.org/web/20201112014845/https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf). The [original URL](https://www.education.vic.gov.au/hrweb/Documents/VGSA-2017.pdf) no longer works |
 | `vgsa-2022.pdf` | 2022 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 24 December 2021 to 1 July 2025 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2022-pdf-1661) |
 | `vgsa-2026.pdf` | 2026 agreement. Teacher pay rates are in Schedule 1, clause 1.2, from 10 August 2026 to 1 November 2029 | [Department of Education](https://content.sdp.education.vic.gov.au/media/vgsa-2026-pdf-3646) |
 
-The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first change is a "structural adjustment" from 24 December 2021 (clause 8(2)), so the October 2020 rates applied for practically all of 2021. The 2026 agreement took effect on 2026-10-23 ([industrial agreements](https://www2.education.vic.gov.au/pal/industrial-agreements/overview)), and its nominal expiry date is 10 August 2030. It also pays a one-off $2,000 on commencement (clause 8(2)), which is not part of salary.
+The 2013 agreement has no rises after 1 August 2015, and its rates applied until 1 April 2017 (the 2017 agreement's first rise, 3.25%, reproduces its opening rates from them). The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first change is a "structural adjustment" from 24 December 2021 (clause 8(2)), so the October 2020 rates applied for practically all of 2021. The 2026 agreement took effect on 2026-10-23 ([industrial agreements](https://www2.education.vic.gov.au/pal/industrial-agreements/overview)), and its nominal expiry date is 10 August 2030. It also pays a one-off $2,000 on commencement (clause 8(2)), which is not part of salary.
 
 ### Extracted file (committed)
 
 | File | Contents |
 | --- | --- |
-| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2017, 2022 and 2026 agreements, 273 rows. Extracted from Schedule 1, clause 1.2 of each PDF on 2026-12-15 |
+| `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2013, 2017, 2022 and 2026 agreements, 347 rows. Extracted from Schedule 1, clause 1.2 of each PDF (2026-12-15; the 2013 agreement on 2026-12-21) |
 
 This file was not downloaded, so its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
 

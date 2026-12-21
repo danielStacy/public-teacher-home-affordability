@@ -18,7 +18,7 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 | `ato-tax-rates/` | ATO income tax, HELP repayment, tax offset and Medicare levy rates, 2020–21 to 2026–27 (extracted from web pages) |
 | `education-student-contributions/` | Maximum yearly student contribution for an education degree, 2010–2027 (extracted from department documents and the Parliamentary Library chronology) |
 | `homes-vic-rental-report/` | Homes Victoria Rental Report, moving annual median rents by suburb group and number of bedrooms |
-| `vic-schools-agreements/` | Victorian Government Schools Agreements 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
+| `vic-schools-agreements/` | Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
 
 To get a file that isn't committed, download it from the URL in `docs/data-sources.md` and save it in its folder.
 

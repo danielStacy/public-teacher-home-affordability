@@ -52,7 +52,7 @@ Cite every source with its retrieval date. Record each in `docs/data-sources.md`
 | Data.Vic record, median house by suburb time series | Licence and metadata | https://discover.data.vic.gov.au/dataset/victorian-property-sales-report-median-house-by-suburb-time-series |
 | ABS Census 2021 (DataPacks, GeoPackages) | Suburb household income and mortgage repayment medians | https://abs.gov.au/census/2021-data-releases |
 | ABS Lending Indicators | State-level average loan sizes (plausibility check only) | https://www.abs.gov.au/statistics/economy/finance/lending-indicators/latest-release |
-| Victorian Government Schools Agreements 2017, 2022 and 2026 (Department of Education) | Teacher pay rates, extracted to `teacher-pay-rates.csv` | See `docs/data-sources.md` |
+| Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (Department of Education; 2013 from the Fair Work Commission) | Teacher pay rates, extracted to `teacher-pay-rates.csv` | See `docs/data-sources.md` |
 
 Still to source, with retrieval dates: ABS Wage Price Index, ABS CPI, RBA interest rates, and State Revenue Office Victoria land transfer (stamp) duty rates and first home buyer concessions. Income tax, HELP and the Homes Victoria Rental Report are sourced (see `docs/data-sources.md`).
 
