@@ -11,13 +11,17 @@ Where each file came from and its licence are in [`docs/data-sources.md`](../doc
 
 | Folder | Source |
 | --- | --- |
-| `vgv-property-sales/` | Valuer-General Victoria, suburb median sale prices |
 | `abs-census-2021/` | ABS Census 2021, suburb medians (table G02), household income by household type (G33) and metadata |
 | `abs-asgs-2021/` | ABS allocation files linking suburbs to Greater Melbourne (not committed) |
+| `abs-consumer-price-index/` | ABS quarterly CPI, all groups, by capital city (Melbourne used) |
+| `abs-wage-price-index/` | ABS Wage Price Index by state, all sectors and public sector (Victoria used) |
 | `aph-higher-education-chronology/` | Parliamentary Library HELP chronology (not committed) and the HELP thresholds for 2010–11 to 2019–20 extracted from it |
 | `ato-tax-rates/` | ATO income tax, HELP repayment, tax offset and Medicare levy rates, 2020–21 to 2026–27 (extracted from web pages) |
 | `education-student-contributions/` | Maximum yearly student contribution for an education degree, 2010–2027 (extracted from department documents and the Parliamentary Library chronology) |
 | `homes-vic-rental-report/` | Homes Victoria Rental Report, moving annual median rents by suburb group and number of bedrooms |
+| `rba-interest-rates/` | RBA cash rate target changes (A2) and average housing loan rates (F6) |
+| `sro-land-transfer-duty/` | State Revenue Office land transfer (stamp) duty rates |
+| `vgv-property-sales/` | Valuer-General Victoria, suburb median sale prices |
 | `vic-schools-agreements/` | Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (not committed), and the teacher pay rates extracted from them (committed) |
 
 To get a file that isn't committed, download it from the URL in `docs/data-sources.md` and save it in its folder.

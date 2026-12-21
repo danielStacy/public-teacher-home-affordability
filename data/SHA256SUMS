@@ -5,6 +5,9 @@ e6be7af2fc4670375d49dfd9d83c98d48eea5049d038327d8eea94b598c7c9a3  data/raw/abs-a
 4c4bd9e44c046376376ff7d1d6289403b4d3191399e9188df03fd35e52db069b  data/raw/abs-census-2021/2021Census_geog_desc_1st_2nd_3rd_release.xlsx
 93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064  data/raw/abs-census-2021/CreativeCommons_Licensing_readme.txt
 eb64a3ceb4537b673edf67226e7f199364564fd486a1bd12c538f1a2274b9727  data/raw/abs-census-2021/Metadata_2021_GCP_DataPack_R1_R2.xlsx
+fe288a7fd2135a6062c0d19a0f7fc8c085be7533d07c62bdd1adc76ca3547eaf  data/raw/abs-consumer-price-index/6401017.xlsx
+256791366da9117a711868e0b135fb7185bf7ae2953b8794b98bf992b7ea39e6  data/raw/abs-wage-price-index/634502b.xlsx
+fc8896cf4594b53a720fcb1521dbd6fd6f91b4967d1b88f6090124358189f89a  data/raw/abs-wage-price-index/634504b.xlsx
 f69f8f6abf58a33e6f88d53ac9e184fb1aabb0016fdb0ea1e59504700f9a4085  data/raw/aph-higher-education-chronology/help-chronology.pdf
 871eb0ee62a44e650c27ca6cbe9c36694211a179885255d6cd05c0da4706b994  data/raw/aph-higher-education-chronology/help-repayment-rates.csv
 a3d2bba88b7b93ffc82485cc948a698e1cd62fd5e0c87fc40ff1fc1eefa600c7  data/raw/ato-tax-rates/help-indexation-rates.csv
@@ -14,6 +17,12 @@ e2876da1a8eba0cfe3af0d3077548dedb7dd54824b96556916d5c70adce07182  data/raw/ato-t
 cffaf3e54f3ee714f3267705b6f65358241c6b8cd8612d7b9406f95231b36bb3  data/raw/ato-tax-rates/medicare-levy.csv
 cc44929c5585aa371ab005085225e598b78fcc7ed56eea4d481ff9e5edfaaf84  data/raw/education-student-contributions/student-contribution-amounts.csv
 df3e61a0a865e9fff236c9fe58013b4333d268e223b0258c9d7c22710e5bb997  data/raw/homes-vic-rental-report/moving-annual-median-rent-suburb-and-town-june-quarter-2026.xlsx
+2693d0ec1166cf238f997c2598f975d2a2ad0ed4e7a392568a450cc81d8b2c84  data/raw/rba-interest-rates/a2-data.csv
+1b697e9a8fc303a46416db4c21a997dc1d07cc4bd63c3c9157ca4007435da019  data/raw/rba-interest-rates/f6-data.csv
+8fe6a429d082d2e0197ae404bbf6b7854fb6a055ad824177af328413490812b0  data/raw/sro-land-transfer-duty/duties-non-ppr-rates-2021.csv
+6756115c248b36de011a4415c21db381ac3b98a2b7699190ef6ce3daf70e0e1c  data/raw/sro-land-transfer-duty/duties-ppr-rates-as-at-june-2019.csv
+572305f231f0c5e294f6fb2994e1da527c0dfad28e43718e172f3024006edce6  data/raw/sro-land-transfer-duty/first-home-duty-rates.csv
+b5adaba39b0c7d95de87a63ac53cc7e4c7b0390abd1b6adf3038909448ae3dcc  data/raw/sro-land-transfer-duty/historical-rates-of-non-ppr-2008-2021.csv
 fa4b7d9ea4f2dc77946232e72bf4c2674c61f67fbf4413c7121bc4be94670070  data/raw/vgv-property-sales/a-guide-to-property-values-2025.pdf
 b6220620f5ac4a586625d0d2adfbab4e82925531b34abfbefb67f926986e6249  data/raw/vgv-property-sales/houses-by-suburb-2015-2025.xlsx
 0dccc5e1543812d239971ccc4d270a2e9d4ab9f1ae0ca0316e16055987273136  data/raw/vgv-property-sales/land-by-suburb-2015-2025.xlsx
