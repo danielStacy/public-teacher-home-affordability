@@ -2,6 +2,14 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-21: Tax rates are extracted to CSV, like the teacher pay rates
+
+**Decision:** ATO income tax, HELP repayment, tax offset and Medicare levy rates for 2020–21 to 2026–27 are extracted from ATO web pages into CSVs in `data/raw/ato-tax-rates/`. A README there gives the source pages, the extraction steps, the checks and the columns. The CSVs are checksummed like the other raw files, and the tax module will read them.
+
+**Why:** The ATO publishes these rates only as web pages, so there is no file to store as downloaded. CSVs keep the rates visible and citable, separate from the code, and match how the teacher pay rates are handled. Saving the pages themselves would mean storing and parsing 0.5–0.8 MB of website layout per page. Hard-coding the rates would hide data inside the code.
+
+**Trade-offs:** This adds a second exception to "raw files are stored as downloaded". The extraction script is not kept, so accuracy rests on the recorded checks: every value was found on its page, and the files reproduce the ATO's worked examples.
+
 ## 2026-12-21: Rent and living costs while saving for a deposit
 
 **Decision:** Savings are modelled as a budget: after-tax income − rent − other living costs. Rent is the new-lease median from the Homes Victoria Rental Report, in the suburbs matched to each reference teacher, with the 2021 Census median rent as a cross-check. Three renting households:

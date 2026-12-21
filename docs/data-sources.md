@@ -1,6 +1,6 @@
 # Data sources
 
-Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The one exception is `vic-schools-agreements/teacher-pay-rates.csv`, which was extracted from the agreements (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
+Each source has its own folder in `data/raw/` (see [`data/README.md`](../data/README.md)). Every file there is stored exactly as downloaded, under its original name. The exceptions are `vic-schools-agreements/teacher-pay-rates.csv`, extracted from the agreements, and the files in `ato-tax-rates/`, extracted from ATO web pages (see below). Checksums for every raw file are in [`data/SHA256SUMS`](../data/SHA256SUMS) (see `data/README.md` for how to check them).
 
 ## Valuer-General Victoria, Property Sales Statistics
 
@@ -99,6 +99,43 @@ The 2017 agreement has no rises after 1 October 2020. The 2022 agreement's first
 
 This file was not downloaded, so its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
 
+## ATO tax rates
+
+- **Publisher:** Australian Taxation Office
+- **Source:** four ATO web pages, listed in the folder's [README](../data/raw/ato-tax-rates/README.md)
+- **Licence:** © Australian Taxation Office for the Commonwealth of Australia. Free to copy, adapt and distribute, without suggesting ATO endorsement ([copyright notice](https://www.ato.gov.au/about-ato/using-our-website/copyright-notice), seen 2026-12-21)
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/ato-tax-rates/`
+
+### Extracted files (committed)
+
+| File | Contents |
+| --- | --- |
+| `income-tax-rates.csv` | Resident income tax brackets, 2020–21 to 2026–27 |
+| `help-repayment-rates.csv` | HELP repayment thresholds and rates, 2020–21 to 2026–27. The method changes in 2025–26 |
+| `low-middle-income-tax-offset.csv` | Low and middle income tax offset, 2020–21 and 2021–22 |
+| `medicare-levy.csv` | Medicare levy rate (2%), 2020–21 to 2026–27 |
+
+The ATO publishes these rates only as web pages, so they were extracted and checked against the pages and the ATO's worked examples. The folder's README describes the extraction, the checks and the columns.
+
+## Homes Victoria Rental Report
+
+- **Publisher:** Homes Victoria (Department of Families, Fairness and Housing)
+- **Source:** [Rental Report – Quarterly: Moving Annual Rents by Suburb and Town](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town), resource "Moving Annual Rents by Suburb - Jun 2026" ([file](https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026))
+- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), as shown on Data.Vic on 2026-12-21
+- **Retrieved:** 2026-12-21
+- **Folder:** `data/raw/homes-vic-rental-report/`
+
+**Attribution:** Contains data from the Homes Victoria Rental Report, © State of Victoria (Homes Victoria), licensed under CC BY 4.0. Data has been cleaned, combined and analysed by Daniel Stacy.
+
+### Data files (committed)
+
+| File | Contents |
+| --- | --- |
+| `moving-annual-median-rent-suburb-and-town-june-quarter-2026.xlsx` | Moving annual median rent and number of new leases, March quarter 2000 to June quarter 2026, for 150 suburb groups and towns (110 in Melbourne). One sheet per property type: 1, 2 and 3 bedroom flats, 2, 3 and 4 bedroom houses, and all properties |
+
+The download had no file name, so it is saved under the last part of its URL. The data comes from bonds lodged with the Residential Tenancies Bond Authority, so it covers new leases only. Each figure is the median of leases that started in the 12 months to the quarter shown, not in that quarter. Areas are named groups of suburbs (for example "Carlton-Parkville"), and the file does not list which suburbs each group contains.
+
 ## Sources found, not yet downloaded
 
 Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date and licence, and add it to `data/SHA256SUMS`.
@@ -108,14 +145,6 @@ Found on 2026-12-15. When a file is downloaded, move it into its own section abo
 | Need | Source | Licence | Notes |
 | --- | --- | --- | --- |
 | Progression along the scale | Department of Education, [performance and development policy](https://www2.education.vic.gov.au/pal/performance-and-development-teacher-class-employees/policy-and-guidelines/other-information) | © State of Victoria; licence not stated | Progression depends on a satisfactory annual review |
-
-### Tax and HELP
-
-| Need | Source | Licence | Notes |
-| --- | --- | --- | --- |
-| Income tax rates | ATO, [tax rates for Australian residents](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents) | To check: the [ATO copyright page](https://www.ato.gov.au/copyright) refused automated access | Back to 1984. Excludes the 2% Medicare levy |
-| HELP repayments | ATO, [study and training loan repayment thresholds](https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds) | As above | Repayments are marginal from 2025–26; earlier years apply the rate to all income |
-| Tax offsets in 2020–21 | ATO (low and middle income tax offset) | As above | Not yet found. Affects after-tax pay in the 2021 snapshot |
 
 ### Buying costs
 
@@ -130,7 +159,6 @@ Found on 2026-12-15. When a file is downloaded, move it into its own section abo
 
 | Need | Source | Licence | Notes |
 | --- | --- | --- | --- |
-| Rent | Homes Victoria, [Rental Report: moving annual rents by suburb](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town) | CC BY 4.0 | New lettings only, from bond records. Check how its suburb groups match the sales suburbs |
 | Living cost growth | ABS, [Selected Living Cost Indexes](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/selected-living-cost-indexes-australia/latest-release) | CC BY 4.0 | Employee households series; national only |
 | Lenders' living expense floor | Melbourne Institute, [Household Expenditure Measure](https://melbourneinstitute.unimelb.edu.au/research/family-and-labour-economics/projects/2012/household-expenditure-measure-quarterly-updates) | Subscription only | Not usable. Needs a stand-in assumption |
 

@@ -1,0 +1,11 @@
+income_year,income_from_aud,base_aud,rate,over_aud,max_aud,source
+2020–21,0,255,0,0,1080,LMITO for 2018–19 to 2020–21 income years
+2020–21,37001,255,0.075,37000,1080,LMITO for 2018–19 to 2020–21 income years
+2020–21,48001,1080,0,0,1080,LMITO for 2018–19 to 2020–21 income years
+2020–21,90001,1080,-0.03,90000,1080,LMITO for 2018–19 to 2020–21 income years
+2020–21,126000,0,0,0,1080,LMITO for 2018–19 to 2020–21 income years
+2021–22,0,675,0,0,1500,LMITO for 2021–22 income year
+2021–22,37001,675,0.075,37000,1500,LMITO for 2021–22 income year
+2021–22,48001,1500,0,0,1500,LMITO for 2021–22 income year
+2021–22,90001,1500,-0.03,90000,1500,LMITO for 2021–22 income year
+2021–22,126000,0,0,0,1500,LMITO for 2021–22 income year
