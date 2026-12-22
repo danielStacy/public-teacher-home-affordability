@@ -34,11 +34,11 @@ Off-the-plan concessions, the 2021–22 City of Melbourne concession, foreign pu
 - **recent peak:** the highest F6 rate;
 - **historical average:** the mean cash rate target since July 2004 (table A2) plus the mean F6 margin over the cash rate.
 
-The start of the average (`AVERAGE_FROM`) is a named parameter. The values are calculated from the files, not typed in.
+The start of the average (`AVERAGE_FROM`) is a named parameter. Every scenario ends at F6's last month, using the cash rate at the end of each month. The values are calculated from the files (`src/affordability/rates.py`), not typed in.
 
-**Why:** F6 shows the rates borrowers actually pay, and it is published under a licence that allows the data to be committed and shown. The RBA's longer history of bank rates (table F5) is CANSTAR data, which needs CANSTAR's permission to reproduce. F6 is too short for a historical average on its own, so the cash rate carries the history and F6 supplies the margin. With data to November 2026 this gives about 5.5%, close to F5's discounted variable average since July 2004 (5.8%), which is used only as a check.
+**Why:** F6 shows the rates borrowers actually pay, and it is published under a licence that allows the data to be committed and shown. The RBA's longer history of bank rates (table F5) is CANSTAR data, which needs CANSTAR's permission to reproduce. F6 is too short for a historical average on its own, so the cash rate carries the history and F6 supplies the margin. With F6 to October 2026 this gives 5.47% (a mean cash rate of 3.29% plus a mean margin of 2.18 points), close to F5's discounted variable average since July 2004 (5.8%), which is used only as a check.
 
-**Trade-offs:** The margin over the cash rate is assumed constant, but it ranged from 1.6 to 2.8 percentage points even within 2019–2026. The average depends on the start date. Rates are scenarios, not forecasts.
+**Trade-offs:** The margin over the cash rate is assumed constant, but it ranged from 1.6 to 2.8 percentage points even within 2019–2026. The average depends on the start date: from January 1996 it is 6.03%, from January 2010 4.75% and from January 2015 4.32%. Month-end cash rates understate the margin in a month when the rate rose late, such as September 2026 (1.6 points). Rates are scenarios, not forecasts.
 
 ## 2026-12-21: Prices use Melbourne CPI; incomes roll forward with the Victorian Wage Price Index
 
