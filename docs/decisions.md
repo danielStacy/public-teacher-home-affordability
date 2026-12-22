@@ -2,6 +2,14 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-22: Real dollars are 2025 dollars; Census incomes roll forward from the September quarter 2021
+
+**Decision:** A year's index value is the mean of its four quarters. A year without all four is refused, not estimated. Real values are stated in dollars of 2025 (`REAL_BASE_YEAR`). Census incomes are grown with the wage index from the September quarter 2021 (`CENSUS_QUARTER`, the quarter containing Census night, 10 August 2021) to the mean of the target year.
+
+**Why:** The sales medians are calendar-year figures, so a calendar-year mean matches the period the sales span. 2025 is the latest complete year of both the indexes and the sales, and the base will not shift each time a new quarter is published. Starting the roll-forward from the Census quarter matches when incomes were reported.
+
+**Trade-offs:** 2026 (one preliminary quarter of sales, three quarters of index) cannot be indexed until the December quarter is published. Mixing a quarterly start with an annual end means a Census income rolled forward to 2021 comes out slightly lower (0.4%) than reported. That year is not used: the 2021 snapshot uses Census incomes as reported. From September 2021 to 2025 the Victorian Wage Price Index grew 4.3% less than Melbourne prices, so rolled-forward incomes fall in real terms.
+
 ## 2026-12-21: Stamp duty follows the rules on the purchase date
 
 **Decision:** Each modelled purchase pays the land transfer duty that applied on its date, for a first home buyer buying an established home to live in:
