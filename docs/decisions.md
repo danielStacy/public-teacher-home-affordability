@@ -2,6 +2,14 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-23: Take-home pay is taxed on each income year's actual pay, with later years on the latest rules
+
+**Decision:** A teacher's monthly take-home pay (`src/affordability/incomes.py`) is gross pay up the scale less income tax, the Medicare levy and HELP repayments. Pay starts in the first whole month after the start date. Tax and HELP are worked out on the pay earned in each income year and spread over its months in proportion to pay. Income years after the latest in the ATO files (2026–27) use that year's rules. HELP indexation after the latest published rate (2026) is 2.5% (`FUTURE_HELP_INDEXATION`). A teacher with no graduation year has no HELP debt.
+
+**Why:** Taxing the actual pay of each year matches what a tax return settles, so a graduate's first part-year (often five months, from February) is not taxed as if it were a full year's pay. Carrying the latest rules forward follows the HELP decision (2026-12-21) and avoids inventing future tax policy. The current HELP rule indexes debts by the lower of CPI and wage growth, and the model assumes inflation (2.5%) below wage growth (3%).
+
+**Trade-offs:** Spreading tax by pay ignores the timing of pay-as-you-go withholding and refunds, which moves a few thousand dollars between months in the first year but not between years. Australian income tax thresholds are not indexed, so holding them fixed is realistic and future pay rises push teachers into higher brackets. HELP repayment thresholds are indexed each year, so holding them fixed slightly overstates future HELP repayments. Future tax cuts or HELP changes are not anticipated.
+
 ## 2026-12-23: Teachers progress one step each 1 May
 
 **Decision:** A modelled teacher moves up one classroom teacher step each 1 May, from their starting step to 2-6 (`src/affordability/pay.py`), including the move from range 1 (1-5) to range 2 (2-1). The first step follows the agreement's six-month rule: a teacher who starts after 1 November first progresses on the second 1 May, so a graduate starting in late January reaches 1-2 about 15 months in and 2-6 about 10 years and 3 months in. `PROGRESSION_DELAY_YEARS` (0, tested at 1 and 2) holds back every step. After the last agreement rate (1 November 2029), pay rises by `WAGE_GROWTH` (3%) on each anniversary of it. Accelerated progression and the small lump sum paid on reaching 1-2 are left out.
