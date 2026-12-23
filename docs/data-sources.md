@@ -100,6 +100,20 @@ The 2013 agreement has no rises after 1 August 2015, and its rates applied until
 
 This file was not downloaded, so its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
 
+## Teacher pay progression (reference only)
+
+Evidence for how teachers move up the classroom teacher scale. These sources are web pages and reports, used for reference only, so nothing is stored. Retrieved 2026-12-23.
+
+| Source | Publisher, date | Used for |
+| --- | --- | --- |
+| [Annual progression](https://www2.education.vic.gov.au/pal/remuneration-teaching-service/policy-and-guidelines/annual-progression) and [accelerated progression](https://www2.education.vic.gov.au/pal/remuneration-teaching-service/policy-and-guidelines/accelerated-progression) | Department of Education, Policy and Advisory Library, updated 12 June 2024 | The 1 May cycle, the six-month eligible service rule, no progression in the first cycle for teachers starting after 1 November, and accelerated progression "would not ordinarily be considered" |
+| [Performance and development: other information](https://www2.education.vic.gov.au/pal/performance-and-development-teacher-class-employees/policy-and-guidelines/other-information) | Department of Education, updated 30 December 2025 | Progression needs a review outcome of "meets requirements"; if principals do not enter outcomes, "all eligible employees will progress" |
+| [Managing teacher performance in government schools](https://www.audit.vic.gov.au/report/managing-teacher-performance-government-schools) | Victorian Auditor-General's Office, tabled 26 May 2010 | In 2009, 58 teachers (less than 1%) were not recommended for progression; about 45% of classroom teachers were at the top step; a 2003 review found over 99% rated satisfactory |
+| [Public Accounts and Estimates Committee, 2013–14 budget estimates hearing, teaching](https://www.parliament.vic.gov.au/495e1d/globalassets/sections-shared/get-involved/historical-inquiries/inquiry-into-the-2013-2014-budget-estimates/transcripts/paec_13-14_beh_21-05_teaching_ver.pdf) | Parliament of Victoria, transcript of 21 May 2013, pages 3–4 | The minister's figures: 23, 22, 39 and 32 teachers did not progress in 2009–2012, out of nearly 41,000, about 99.8% progressing each year |
+| Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (see above) | Clause 13(3) (progression), clause 16 (range 2, commencing salary) | Progression is not automatic, there is no quota (from 2017), notice is needed before 1 March to withhold it, and moving from range 1 to range 2 needs "the requirements of salary range 2" |
+
+No published progression rates after 2012 were found. The department's teacher workforce snapshots (2023–2025) may describe the workforce (part-time and fixed-term shares, attrition), but they refused automated downloads and have not been read.
+
 ## ATO tax rates
 
 - **Publisher:** Australian Taxation Office
@@ -266,12 +280,6 @@ The SRO files give each rate in words (for example "$350 plus 2.4% of the dutiab
 ## Sources found, not yet downloaded
 
 Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date and licence, and add it to `data/SHA256SUMS`.
-
-### Teacher pay
-
-| Need | Source | Licence | Notes |
-| --- | --- | --- | --- |
-| Progression along the scale | Department of Education, [performance and development policy](https://www2.education.vic.gov.au/pal/performance-and-development-teacher-class-employees/policy-and-guidelines/other-information) | © State of Victoria; licence not stated | Progression depends on a satisfactory annual review |
 
 ### Buying costs
 
