@@ -88,3 +88,14 @@ def test_income_must_be_monthly():
     pay = income().reset_index(drop=True)
     with pytest.raises(ValueError, match="indexed by month"):
         run(pay)
+
+
+def test_no_starting_wealth_by_default():
+    path = run(income(months=1))
+    assert household.STARTING_WEALTH == 0
+    assert path["savings"].iloc[0] == pytest.approx(5_000)
+
+
+def test_starting_wealth_as_a_sensitivity():
+    path = run(income(months=1), starting_wealth=20_000)
+    assert path["savings"].iloc[0] == pytest.approx(25_000)

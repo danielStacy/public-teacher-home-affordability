@@ -2,6 +2,8 @@
 
 The simulation runs month by month in nominal dollars (docs/decisions.md, 2026-12-23):
 
+- The household starts with no wealth of its own and receives none: no family help, gifts,
+  inheritance or other assets (STARTING_WEALTH).
 - Each month the household saves its take-home pay less rent and other living costs.
   Savings can fall, and below zero they act as debt; there is no borrowing limit.
 - It buys at the end of the first month its savings cover the deposit, stamp duty and other
@@ -26,6 +28,7 @@ PRICE_GROWTH = 0.03  # a year, nominal: prices keep pace with wages
 RENT_GROWTH = 0.03  # a year, nominal
 INFLATION = 0.025  # a year: the middle of the RBA's 2-3% target band; living costs grow at this rate
 SAVINGS_RATE_PCT = 0.0  # interest on savings, after tax, per cent per annum
+STARTING_WEALTH = 0.0  # no family help, gifts, inheritance or other assets, then or later
 WEEKS_PER_MONTH = 365 / 7 / 12
 
 DutyOn = Callable[[float, date], float]  # (price, contract date) -> duty
@@ -47,6 +50,7 @@ def saving_path(
     rent_growth: float = RENT_GROWTH,
     inflation: float = INFLATION,
     savings_rate_pct: float = SAVINGS_RATE_PCT,
+    starting_wealth: float = STARTING_WEALTH,
 ) -> pd.DataFrame:
     """One row per month of `income`, with what was saved and what buying would cost.
 
@@ -64,7 +68,7 @@ def saving_path(
     path["saved"] = path["after_tax"] - path["rent"] - path["living"]
 
     monthly_interest = savings_rate_pct / 100 / mortgage.MONTHS_PER_YEAR
-    balance, balances = 0.0, []
+    balance, balances = starting_wealth, []
     for saved in path["saved"]:
         balance = balance * (1 + monthly_interest) + saved
         balances.append(balance)
