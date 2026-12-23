@@ -71,6 +71,7 @@ Download them from the source page into the folder above.
 | --- | --- |
 | `SAL_2021_AUST.xlsx` | Mesh Block to suburb (SAL), 20 MB |
 | `MB_2021_AUST.xlsx` | Mesh Block to SA1–SA4 and Greater Capital City, 35 MB |
+| `LGA_2021_AUST.xlsx` | Mesh Block to local government area (LGA), 20 MB. Retrieved 2026-12-23, to give rents to suburbs outside the Rental Report's suburb groups |
 
 Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have one (`SAL20001`).
 
@@ -164,9 +165,12 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 ## Homes Victoria Rental Report
 
 - **Publisher:** Homes Victoria (Department of Families, Fairness and Housing)
-- **Source:** [Rental Report – Quarterly: Moving Annual Rents by Suburb and Town](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town), resource "Moving Annual Rents by Suburb - Jun 2026" ([file](https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026))
-- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), as shown on Data.Vic on 2026-12-21
-- **Retrieved:** 2026-12-21
+- **Sources:**
+  - [Rental Report – Quarterly: Moving Annual Rents by Suburb and Town](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town), resource "Moving Annual Rents by Suburb - Jun 2026" ([file](https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026))
+  - [Rental Report – Quarterly: Quarterly Median Rents by LGA](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-quarterly-median-rents-by-lga), resource "Quarterly: Median Rents by LGA Jun 2026" ([file](https://www.dffh.vic.gov.au/quarterly-median-rents-local-government-area-june-quarter-2026))
+  - Explanatory notes in the [Rental Report, June quarter 2025 (Word)](https://www.dffh.vic.gov.au/homes-victoria-rental-report-june-quarter-2025-word), note 5 "Rental Report geography" (reference only, not stored)
+- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), as shown on Data.Vic on 2026-12-21 (suburbs) and 2026-12-23 (LGAs)
+- **Retrieved:** 2026-12-21 (suburbs), 2026-12-23 (LGAs and explanatory notes)
 - **Folder:** `data/raw/homes-vic-rental-report/`
 
 **Attribution:** Contains data from the Homes Victoria Rental Report, © State of Victoria (Homes Victoria), licensed under CC BY 4.0. Data has been cleaned, combined and analysed by Daniel Stacy.
@@ -176,8 +180,9 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 | File | Contents |
 | --- | --- |
 | `moving-annual-median-rent-suburb-and-town-june-quarter-2026.xlsx` | Moving annual median rent and number of new leases, March quarter 2000 to June quarter 2026, for 150 suburb groups and towns (110 in Melbourne). One sheet per property type: 1, 2 and 3 bedroom flats, 2, 3 and 4 bedroom houses, and all properties |
+| `quarterly-median-rents-local-government-area-june-quarter-2026.xlsx` | Quarterly (not moving annual) median rent and number of new leases, June quarter 1999 to June quarter 2026, for each local government area (LGA) and region, with the same sheets. Used where a suburb is in no suburb group |
 
-The download had no file name, so it is saved under the last part of its URL. The data comes from bonds lodged with the Residential Tenancies Bond Authority, so it covers new leases only. Each figure is the median of leases that started in the 12 months to the quarter shown, not in that quarter. Areas are named groups of suburbs (for example "Carlton-Parkville"), and the file does not list which suburbs each group contains.
+The download had no file name, so it is saved under the last part of its URL. The data comes from bonds lodged with the Residential Tenancies Bond Authority, so it covers new leases only. Each figure is the median of leases that started in the 12 months to the quarter shown, not in that quarter. Areas are named groups of suburbs (for example "Carlton-Parkville"), and the file does not list which suburbs each group contains. The explanatory notes say the suburbs and towns "are derived from the Victorian Gazetted localities", and that suburbs with too few rentals "have been aggregated into synthetic suburbs" with adjacent suburbs of similar housing markets. The LGA file was also saved under the last part of its URL; the server calls it "Quarterly median rents by Local Government Area - June Quarter 2026.xlsx". Its LGA names are current ones, so Merri-bek is the ABS 2021 LGA Moreland.
 
 ## ABS Consumer Price Index
 
