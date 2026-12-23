@@ -71,6 +71,7 @@ Download them from the source page into the folder above.
 | --- | --- |
 | `SAL_2021_AUST.xlsx` | Mesh Block to suburb (SAL), 20 MB |
 | `MB_2021_AUST.xlsx` | Mesh Block to SA1–SA4 and Greater Capital City, 35 MB |
+| `LGA_2021_AUST.xlsx` | Mesh Block to local government area (LGA), 20 MB. Retrieved 2026-12-23, to give rents to suburbs outside the Rental Report's suburb groups |
 
 Suburb codes in `SAL_2021_AUST.xlsx` have no prefix (`20001`); in G02 they have one (`SAL20001`).
 
@@ -99,6 +100,20 @@ The 2013 agreement has no rises after 1 August 2015, and its rates applied until
 | `teacher-pay-rates.csv` | Annual salary for each teacher class step (1-1 to 3-2) and effective date in the 2013, 2017, 2022 and 2026 agreements, 347 rows. Extracted from Schedule 1, clause 1.2 of each PDF (2026-12-15; the 2013 agreement on 2026-12-21) |
 
 This file was not downloaded, so its accuracy rests on the checks made during extraction. The folder's [README](../data/raw/vic-schools-agreements/README.md) describes the extraction, the checks and the columns.
+
+## Teacher pay progression (reference only)
+
+Evidence for how teachers move up the classroom teacher scale. These sources are web pages and reports, used for reference only, so nothing is stored. Retrieved 2026-12-23.
+
+| Source | Publisher, date | Used for |
+| --- | --- | --- |
+| [Annual progression](https://www2.education.vic.gov.au/pal/remuneration-teaching-service/policy-and-guidelines/annual-progression) and [accelerated progression](https://www2.education.vic.gov.au/pal/remuneration-teaching-service/policy-and-guidelines/accelerated-progression) | Department of Education, Policy and Advisory Library, updated 12 June 2024 | The 1 May cycle, the six-month eligible service rule, no progression in the first cycle for teachers starting after 1 November, and accelerated progression "would not ordinarily be considered" |
+| [Performance and development: other information](https://www2.education.vic.gov.au/pal/performance-and-development-teacher-class-employees/policy-and-guidelines/other-information) | Department of Education, updated 30 December 2025 | Progression needs a review outcome of "meets requirements"; if principals do not enter outcomes, "all eligible employees will progress" |
+| [Managing teacher performance in government schools](https://www.audit.vic.gov.au/report/managing-teacher-performance-government-schools) | Victorian Auditor-General's Office, tabled 26 May 2010 | In 2009, 58 teachers (less than 1%) were not recommended for progression; about 45% of classroom teachers were at the top step; a 2003 review found over 99% rated satisfactory |
+| [Public Accounts and Estimates Committee, 2013–14 budget estimates hearing, teaching](https://www.parliament.vic.gov.au/495e1d/globalassets/sections-shared/get-involved/historical-inquiries/inquiry-into-the-2013-2014-budget-estimates/transcripts/paec_13-14_beh_21-05_teaching_ver.pdf) | Parliament of Victoria, transcript of 21 May 2013, pages 3–4 | The minister's figures: 23, 22, 39 and 32 teachers did not progress in 2009–2012, out of nearly 41,000, about 99.8% progressing each year |
+| Victorian Government Schools Agreements 2013, 2017, 2022 and 2026 (see above) | Clause 13(3) (progression), clause 16 (range 2, commencing salary) | Progression is not automatic, there is no quota (from 2017), notice is needed before 1 March to withhold it, and moving from range 1 to range 2 needs "the requirements of salary range 2" |
+
+No published progression rates after 2012 were found. The department's teacher workforce snapshots (2023–2025) may describe the workforce (part-time and fixed-term shares, attrition), but they refused automated downloads and have not been read.
 
 ## ATO tax rates
 
@@ -150,9 +165,12 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 ## Homes Victoria Rental Report
 
 - **Publisher:** Homes Victoria (Department of Families, Fairness and Housing)
-- **Source:** [Rental Report – Quarterly: Moving Annual Rents by Suburb and Town](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town), resource "Moving Annual Rents by Suburb - Jun 2026" ([file](https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026))
-- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), as shown on Data.Vic on 2026-12-21
-- **Retrieved:** 2026-12-21
+- **Sources:**
+  - [Rental Report – Quarterly: Moving Annual Rents by Suburb and Town](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town), resource "Moving Annual Rents by Suburb - Jun 2026" ([file](https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026))
+  - [Rental Report – Quarterly: Quarterly Median Rents by LGA](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-quarterly-median-rents-by-lga), resource "Quarterly: Median Rents by LGA Jun 2026" ([file](https://www.dffh.vic.gov.au/quarterly-median-rents-local-government-area-june-quarter-2026))
+  - Explanatory notes in the [Rental Report, June quarter 2025 (Word)](https://www.dffh.vic.gov.au/homes-victoria-rental-report-june-quarter-2025-word), note 5 "Rental Report geography" (reference only, not stored)
+- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), as shown on Data.Vic on 2026-12-21 (suburbs) and 2026-12-23 (LGAs)
+- **Retrieved:** 2026-12-21 (suburbs), 2026-12-23 (LGAs and explanatory notes)
 - **Folder:** `data/raw/homes-vic-rental-report/`
 
 **Attribution:** Contains data from the Homes Victoria Rental Report, © State of Victoria (Homes Victoria), licensed under CC BY 4.0. Data has been cleaned, combined and analysed by Daniel Stacy.
@@ -162,8 +180,9 @@ The ATO publishes these rates only as web pages, so they were extracted and chec
 | File | Contents |
 | --- | --- |
 | `moving-annual-median-rent-suburb-and-town-june-quarter-2026.xlsx` | Moving annual median rent and number of new leases, March quarter 2000 to June quarter 2026, for 150 suburb groups and towns (110 in Melbourne). One sheet per property type: 1, 2 and 3 bedroom flats, 2, 3 and 4 bedroom houses, and all properties |
+| `quarterly-median-rents-local-government-area-june-quarter-2026.xlsx` | Quarterly (not moving annual) median rent and number of new leases, June quarter 1999 to June quarter 2026, for each local government area (LGA) and region, with the same sheets. Used where a suburb is in no suburb group |
 
-The download had no file name, so it is saved under the last part of its URL. The data comes from bonds lodged with the Residential Tenancies Bond Authority, so it covers new leases only. Each figure is the median of leases that started in the 12 months to the quarter shown, not in that quarter. Areas are named groups of suburbs (for example "Carlton-Parkville"), and the file does not list which suburbs each group contains.
+The download had no file name, so it is saved under the last part of its URL. The data comes from bonds lodged with the Residential Tenancies Bond Authority, so it covers new leases only. Each figure is the median of leases that started in the 12 months to the quarter shown, not in that quarter. Areas are named groups of suburbs (for example "Carlton-Parkville"), and the file does not list which suburbs each group contains. The explanatory notes say the suburbs and towns "are derived from the Victorian Gazetted localities", and that suburbs with too few rentals "have been aggregated into synthetic suburbs" with adjacent suburbs of similar housing markets. The LGA file was also saved under the last part of its URL; the server calls it "Quarterly median rents by Local Government Area - June Quarter 2026.xlsx". Its LGA names are current ones, so Merri-bek is the ABS 2021 LGA Moreland.
 
 ## ABS Consumer Price Index
 
@@ -263,15 +282,20 @@ The SRO files give each rate in words (for example "$350 plus 2.4% of the dutiab
 | --- | --- | --- |
 | `duties-act-2000.pdf` | No | The Act (577 pages). Used: section 28(1), general rates (page 99); section 57J, principal place of residence rates (page 219); section 57JA, the first home buyer exemption and concession formula (pages 220–221) |
 
+## Living costs (reference only)
+
+Retrieved 2026-12-23. The figures used are typed into `src/affordability/living_costs.py` in their sources' own prices, with the table they come from. Nothing is stored.
+
+| Source | Used for | Licence |
+| --- | --- | --- |
+| Naidoo, Y, Bradbury, B and Sawrikar, P (2024), [Budget Standards for Child Support Research](https://www.dss.gov.au/system/files/documents/2026-06/budget-standards-child-support-research.pdf), final report for the Department of Social Services, Social Policy Research Centre, UNSW, October 2024 | Table 14 (single adults working full time) and Table 16 (dual-earner couple, no children), $ a week at June quarter 2024 prices: "Total (excl. discretionary and housing)" and "Discretionary". Middle and low values | No licence stated; figures cited, report not stored |
+| ABS, [Household Expenditure Survey, Australia: Summary of Results, 2015–16](https://www.abs.gov.au/statistics/economy/finance/household-expenditure-survey-australia-summary-results/2015-16), data cube 9 (household composition), Table 9.1 | Total goods and services expenditure less current housing costs, lone person and couple-only households with a reference person under 35. High value | CC BY 4.0 |
+
+Not used: the Melbourne Institute's [Household Expenditure Measure](https://melbourneinstitute.unimelb.edu.au/research/family-and-labour-economics/projects/2012/household-expenditure-measure-quarterly-updates), the lenders' benchmark, is subscription only. The ABS [Selected Living Cost Indexes](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/selected-living-cost-indexes-australia/latest-release) are national; the Melbourne CPI is used instead, as for prices.
+
 ## Sources found, not yet downloaded
 
 Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date and licence, and add it to `data/SHA256SUMS`.
-
-### Teacher pay
-
-| Need | Source | Licence | Notes |
-| --- | --- | --- | --- |
-| Progression along the scale | Department of Education, [performance and development policy](https://www2.education.vic.gov.au/pal/performance-and-development-teacher-class-employees/policy-and-guidelines/other-information) | © State of Victoria; licence not stated | Progression depends on a satisfactory annual review |
 
 ### Buying costs
 
@@ -279,13 +303,6 @@ Found on 2026-12-15. When a file is downloaded, move it into its own section abo
 | --- | --- | --- | --- |
 | 5% deposit scheme | Housing Australia, [changes from 1 October 2025](https://www.housingaustralia.gov.au/media/unlimited-places-higher-property-price-caps-first-homebuyers-1-october-2025) | To check | No income caps or place limits; Melbourne price cap $950,000. The 2021 settings still need checking |
 | Lenders mortgage insurance | None public | | Will be a named assumption |
-
-### Living costs
-
-| Need | Source | Licence | Notes |
-| --- | --- | --- | --- |
-| Living cost growth | ABS, [Selected Living Cost Indexes](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/selected-living-cost-indexes-australia/latest-release) | CC BY 4.0 | Employee households series; national only |
-| Lenders' living expense floor | Melbourne Institute, [Household Expenditure Measure](https://melbourneinstitute.unimelb.edu.au/research/family-and-labour-economics/projects/2012/household-expenditure-measure-quarterly-updates) | Subscription only | Not usable. Needs a stand-in assumption |
 
 ### Lending rules
 

@@ -1,3 +1,4 @@
+a6da592da9ec042fb50c3246b3f9e20d49af1b82846a31b2e60f52808d23b37a  data/raw/abs-asgs-2021/LGA_2021_AUST.xlsx
 cbfe8b98ed17c3be994f5635bd5fd4cc721b6f798d14f583c41a32c6b6973884  data/raw/abs-asgs-2021/MB_2021_AUST.xlsx
 e6be7af2fc4670375d49dfd9d83c98d48eea5049d038327d8eea94b598c7c9a3  data/raw/abs-asgs-2021/SAL_2021_AUST.xlsx
 06da47fe1e98df7d112544b0ce40dce75d53eb5158510799be3e1b0e811579b2  data/raw/abs-census-2021/2021Census_G02_VIC_SAL.csv
@@ -17,6 +18,7 @@ e2876da1a8eba0cfe3af0d3077548dedb7dd54824b96556916d5c70adce07182  data/raw/ato-t
 cffaf3e54f3ee714f3267705b6f65358241c6b8cd8612d7b9406f95231b36bb3  data/raw/ato-tax-rates/medicare-levy.csv
 cc44929c5585aa371ab005085225e598b78fcc7ed56eea4d481ff9e5edfaaf84  data/raw/education-student-contributions/student-contribution-amounts.csv
 df3e61a0a865e9fff236c9fe58013b4333d268e223b0258c9d7c22710e5bb997  data/raw/homes-vic-rental-report/moving-annual-median-rent-suburb-and-town-june-quarter-2026.xlsx
+d80a915e601d9b99991fd7a425aa5bd0653d172a665f62e6c1f5c6b0dbdd83f7  data/raw/homes-vic-rental-report/quarterly-median-rents-local-government-area-june-quarter-2026.xlsx
 2693d0ec1166cf238f997c2598f975d2a2ad0ed4e7a392568a450cc81d8b2c84  data/raw/rba-interest-rates/a2-data.csv
 1b697e9a8fc303a46416db4c21a997dc1d07cc4bd63c3c9157ca4007435da019  data/raw/rba-interest-rates/f6-data.csv
 8fe6a429d082d2e0197ae404bbf6b7854fb6a055ad824177af328413490812b0  data/raw/sro-land-transfer-duty/duties-non-ppr-rates-2021.csv

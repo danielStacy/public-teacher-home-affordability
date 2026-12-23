@@ -29,7 +29,7 @@ To get a file that isn't committed, download it from the URL in `docs/data-sourc
 
 ## Processed tables
 
-Build them from the repository root with `uv run python -m affordability.build` (about a minute). Every row is kept, with flags; the analysis decides what to filter.
+Build them from the repository root with `uv run python -m affordability.build` (about two minutes). Every row is kept, with flags; the analysis decides what to filter.
 
 | File | One row per | Contents |
 | --- | --- | --- |
@@ -37,6 +37,10 @@ Build them from the repository root with `uv run python -m affordability.build` 
 | `suburbs.parquet` | Valuer-General locality | Matching Census suburb code and name, how it was matched (or why not), and whether it is in Greater Melbourne. See `docs/suburb-matching.md` |
 | `census_suburbs.parquet` | Victorian Census suburb | G02 medians (0 recorded as missing), household counts, share of area in Greater Melbourne |
 | `census_household_income.parquet` | Census suburb, household type and weekly income range | Number of households (G33) |
+| `suburb_lgas.parquet` | Victorian Census suburb | The local government area holding most of its area |
+| `rental_groups.parquet` | suburb name in a Melbourne Rental Report group | The group, its region and the matching Census suburb. See `src/affordability/rents.py` |
+| `rents_suburb_groups.parquet` | Rental Report suburb group or town, quarter and dwelling | Moving annual median rent and leases, for the three modelled dwellings |
+| `rents_lgas.parquet` | LGA or region, quarter and dwelling | Quarterly median rent and leases, for the three modelled dwellings |
 
 ## Checking the files
 
