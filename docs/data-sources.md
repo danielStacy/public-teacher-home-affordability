@@ -282,6 +282,17 @@ The SRO files give each rate in words (for example "$350 plus 2.4% of the dutiab
 | --- | --- | --- |
 | `duties-act-2000.pdf` | No | The Act (577 pages). Used: section 28(1), general rates (page 99); section 57J, principal place of residence rates (page 219); section 57JA, the first home buyer exemption and concession formula (pages 220–221) |
 
+## Living costs (reference only)
+
+Retrieved 2026-12-23. The figures used are typed into `src/affordability/living_costs.py` in their sources' own prices, with the table they come from. Nothing is stored.
+
+| Source | Used for | Licence |
+| --- | --- | --- |
+| Naidoo, Y, Bradbury, B and Sawrikar, P (2024), [Budget Standards for Child Support Research](https://www.dss.gov.au/system/files/documents/2026-06/budget-standards-child-support-research.pdf), final report for the Department of Social Services, Social Policy Research Centre, UNSW, October 2024 | Table 14 (single adults working full time) and Table 16 (dual-earner couple, no children), $ a week at June quarter 2024 prices: "Total (excl. discretionary and housing)" and "Discretionary". Middle and low values | No licence stated; figures cited, report not stored |
+| ABS, [Household Expenditure Survey, Australia: Summary of Results, 2015–16](https://www.abs.gov.au/statistics/economy/finance/household-expenditure-survey-australia-summary-results/2015-16), data cube 9 (household composition), Table 9.1 | Total goods and services expenditure less current housing costs, lone person and couple-only households with a reference person under 35. High value | CC BY 4.0 |
+
+Not used: the Melbourne Institute's [Household Expenditure Measure](https://melbourneinstitute.unimelb.edu.au/research/family-and-labour-economics/projects/2012/household-expenditure-measure-quarterly-updates), the lenders' benchmark, is subscription only. The ABS [Selected Living Cost Indexes](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/selected-living-cost-indexes-australia/latest-release) are national; the Melbourne CPI is used instead, as for prices.
+
 ## Sources found, not yet downloaded
 
 Found on 2026-12-15. When a file is downloaded, move it into its own section above with its retrieval date and licence, and add it to `data/SHA256SUMS`.
@@ -292,13 +303,6 @@ Found on 2026-12-15. When a file is downloaded, move it into its own section abo
 | --- | --- | --- | --- |
 | 5% deposit scheme | Housing Australia, [changes from 1 October 2025](https://www.housingaustralia.gov.au/media/unlimited-places-higher-property-price-caps-first-homebuyers-1-october-2025) | To check | No income caps or place limits; Melbourne price cap $950,000. The 2021 settings still need checking |
 | Lenders mortgage insurance | None public | | Will be a named assumption |
-
-### Living costs
-
-| Need | Source | Licence | Notes |
-| --- | --- | --- | --- |
-| Living cost growth | ABS, [Selected Living Cost Indexes](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/selected-living-cost-indexes-australia/latest-release) | CC BY 4.0 | Employee households series; national only |
-| Lenders' living expense floor | Melbourne Institute, [Household Expenditure Measure](https://melbourneinstitute.unimelb.edu.au/research/family-and-labour-economics/projects/2012/household-expenditure-measure-quarterly-updates) | Subscription only | Not usable. Needs a stand-in assumption |
 
 ### Lending rules
 

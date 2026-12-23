@@ -2,6 +2,14 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-23: Living costs come from a healthy-living budget standard, per household type
+
+**Decision:** Living costs other than housing (`src/affordability/living_costs.py`) are set for each household type, not per adult. The main value is the healthy-living budget standard for low-paid working households, including its discretionary allowance (Social Policy Research Centre, UNSW, for the Department of Social Services, 2024): $577 a week for a single person and $1,023 for a couple, in 2025 dollars. The sensitivity range is the same standard without the discretionary allowance (low: $412 and $667) and what households with a reference person under 35 spent in the ABS Household Expenditure Survey 2015–16 (high: $743 and $1,566). A single person sharing a house uses the single amount. Each amount is kept in its source's prices and converted with the Melbourne CPI.
+
+**Why:** The budget standard is recent (June quarter 2024 prices), built item by item and published for government, and its discretionary allowance covers the ordinary extras its focus groups found common, so it describes a modest life rather than the bare minimum. The lenders' benchmark (the Household Expenditure Measure) is subscription only. Both sources show a couple costs about 1.6–2.1 times a single person, not twice, because a couple shares household goods and, in the standard, one car. A per-adult amount would overstate a couple's costs against every source.
+
+**Trade-offs:** The standard was built for low-paid households, and teachers earn more, so it may understate what teachers spend. The survey is from 2015–16, national, and describes all young households, not savers, so it probably overstates what a determined saver spends. Both are national, not Melbourne-specific. Living costs are assumed not to change with pay or age while saving. The sharing household's other costs (bills split between housemates) are not reduced.
+
 ## 2026-12-23: Rents come from the suburb group, then the LGA, then the region
 
 **Decision:** Each Census suburb takes the new-lease median rent of the Rental Report suburb group that names it (`src/affordability/rents.py`). Group titles are split at hyphens into suburb names and matched to Census suburbs by name, with nine spellings fixed by hand (`GROUP_NAME_MATCHES`, for example "West St Kilda" is St Kilda West). "Yarra Ranges" names a council area, not a suburb, so it is not matched. A suburb in no group takes the median of its local government area (LGA), the one holding most of its area. Failing that, it takes its region's median. LGA and region medians are quarterly, so the four quarters to the chosen quarter are averaged, weighted by leases.
@@ -128,7 +136,7 @@ The start of the average (`AVERAGE_FROM`) is a named parameter. Every scenario e
 - single, sharing: an equal share of a three-bedroom house (`HOUSEMATES = 3`, the teacher included);
 - couple: a two-bedroom unit.
 
-Other living costs are a fixed weekly amount per adult, indexed by CPI over time (`LIVING_COSTS_WEEKLY`), tested at low, middle and high values.
+Other living costs are a fixed weekly amount, indexed by CPI over time, tested at low, middle and high values. (Set per household type, not per adult, and sourced on 2026-12-23: see that entry.)
 
 **Why:** Rent is a renter's largest cost while saving, so a fixed saving rate would hide its effect. Renting in the matched suburbs keeps the renting and buying stories in the same places. Sharing is common for early-career teachers and roughly halves a single person's rent, so leaving it out would overstate how long saving takes. New-lease rents are what someone moving now pays, and the quarterly series supports the roll-forward. A fixed amount is more transparent than a share of income, and living costs rise less than proportionally with pay. The usual benchmark, the Household Expenditure Measure, is not openly available.
 
