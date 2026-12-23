@@ -2,6 +2,30 @@
 
 Architectural decisions, newest first. Each records the decision, why it was made and its trade-offs.
 
+## 2026-12-23: Rents come from the suburb group, then the LGA, then the region
+
+**Decision:** Each Census suburb takes the new-lease median rent of the Rental Report suburb group that names it (`src/affordability/rents.py`). Group titles are split at hyphens into suburb names and matched to Census suburbs by name, with nine spellings fixed by hand (`GROUP_NAME_MATCHES`, for example "West St Kilda" is St Kilda West). "Yarra Ranges" names a council area, not a suburb, so it is not matched. A suburb in no group takes the median of its local government area (LGA), the one holding most of its area. Failing that, it takes its region's median. LGA and region medians are quarterly, so the four quarters to the chosen quarter are averaged, weighted by leases.
+
+**Why:** The Rental Report builds its groups from gazetted localities, the same places the Census suburbs come from, but does not list which suburbs each group holds. Only suburbs actually named in a title can be placed with confidence. The 109 matched groups cover 166 of the 563 Greater Melbourne suburbs with households, holding about 61% of their households. The rest are mostly growth suburbs, such as Point Cook, Tarneit and Mernda, and suburbs inside ranges such as "Dromana-Portsea". The LGA is the closest geography with new-lease rents for them, and new-lease rents are what someone moving in pays. Every Greater Melbourne suburb with households gets a rent for each modelled dwelling.
+
+**Trade-offs:** A group named after a range of suburbs probably includes the suburbs between them, which instead get their LGA's rent. LGA medians mix whole council areas, and outer LGAs such as Casey or Wyndham span very different suburbs. A lease-weighted mean of quarterly medians is not quite a moving annual median. For one-bedroom units, about 40–80 suburbs fall back to the region, because outer LGAs have too few leases. Against the 2021 Census median rent (all rented dwellings, any size), new-lease rents are 10–20% higher in the typical suburb and moderately correlated (0.45–0.61 for suburbs with at least 1,000 households). That is expected, because the Census counts long-running leases and public housing too.
+
+## 2026-12-23: Suburbs that are rich in assets but low in income are tested by leaving them out
+
+**Decision:** Income matching stays the main method. A sensitivity check drops matched suburbs with a high share of homes owned outright or of residents aged 65 and over (Census 2021 tables G37 and G04), and reports how prices and the time to save change. The thresholds will be named parameters, set when the check is built.
+
+**Why:** Census income leaves out wealth. Suburbs where many residents own outright or are retired have low median incomes for their prices, so they can fall in a teacher's income band even though their prices are partly paid for with wealth. The model's teachers have none (see the entry on outside wealth). G37 and G04 describe the same Census suburbs, so the check needs no new concordance.
+
+**Trade-offs:** Ownership and age are indirect signs of wealth. SEIFA's Index of Economic Resources and the ATO's postcode statistics (investment income, capital gains) are fuller measures, left as possible further checks. Matching couples against working couples (G57 and G58) would compare more like with like, but would rework the main method.
+
+## 2026-12-23: Households have no wealth from outside their own pay
+
+**Decision:** Every modelled household starts with no savings or assets and receives no family help, gifts or inheritance while saving or after buying (`STARTING_WEALTH = 0` in `src/affordability/household.py`). The deposit and buying costs come only from saving take-home pay. A non-zero amount is available for a sensitivity check only.
+
+**Why:** The question is how long a teacher's own pay takes to buy a home. Family help is common but unevenly spread, and no open data describes how much teachers receive, so assuming any amount would mix an unknown into the result. Zero is the clear baseline that the results can be read against.
+
+**Trade-offs:** Many first home buyers do get help, so the model overstates the time to save for those who do. The matched suburbs show what households at a teacher's income live in, and some of those households had wealth that teachers in the model do not (see the limitation on Census income).
+
 ## 2026-12-23: Take-home pay is taxed on each income year's actual pay, with later years on the latest rules
 
 **Decision:** A teacher's monthly take-home pay (`src/affordability/incomes.py`) is gross pay up the scale less income tax, the Medicare levy and HELP repayments. Pay starts in the first whole month after the start date. Tax and HELP are worked out on the pay earned in each income year and spread over its months in proportion to pay. Income years after the latest in the ATO files (2026–27) use that year's rules. HELP indexation after the latest published rate (2026) is 2.5% (`FUTURE_HELP_INDEXATION`). A teacher with no graduation year has no HELP debt.
